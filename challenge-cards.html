@@ -1,0 +1,2639 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Robot Club — Challenge Cards</title>
+  <style>
+    :root {
+      --ink: #1a1a1f;
+      --muted: #3d4550;
+      --paper: #fffef9;
+      --panel: #f4f6fb;
+      --accent: #0090d9;
+      --accent-dark: #006aa3;
+      --hw-accent: var(--accent);
+      --hw-accent-dark: var(--accent-dark);
+      --hw-panel: #eef6fc;
+      --solo: #2e7d32;
+      --solo-bg: #e8f5e9;
+      --party: #6a1b9a;
+      --party-bg: #f3e5f5;
+      --flex: #e65100;
+      --flex-bg: #fff3e0;
+      --exercise: #455a64;
+      --exercise-bg: #eceff1;
+      --gold: #f9a825;
+      --border: #2a2a30;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #ddd;
+      color: var(--ink);
+    }
+
+    /* One laminated card per printed page (US Letter) */
+    .card {
+      scroll-margin-top: 20px;
+      width: 7.5in;
+      min-height: 9.5in;
+      margin: 0 auto 24px;
+      padding: 0.35in 0.4in 0.3in;
+      background: var(--paper);
+      border: 3px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.12);
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2in;
+    }
+
+    .card:last-child { page-break-after: auto; }
+
+    .card-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 16px;
+      align-items: start;
+      padding-bottom: 10px;
+      border-bottom: 4px solid var(--hw-accent);
+    }
+
+    .hw-ev3 {
+      --hw-accent: #0090d9;
+      --hw-accent-dark: #006aa3;
+      --hw-panel: #eef6fc;
+    }
+
+    .hw-microbit {
+      --hw-accent: #0082ca;
+      --hw-accent-dark: #005a8c;
+      --hw-panel: #e8f4fb;
+    }
+
+    .hw-rvr {
+      --hw-accent: #007a87;
+      --hw-accent-dark: #00565f;
+      --hw-panel: #e6f4f5;
+    }
+
+    .hw-toybox {
+      --hw-accent: #c2185b;
+      --hw-accent-dark: #880e4f;
+      --hw-panel: #fce4ec;
+    }
+
+    .hw-chromebook {
+      --hw-accent: #3949ab;
+      --hw-accent-dark: #1a237e;
+      --hw-panel: #e8eaf6;
+    }
+
+    /* EV3 or RVR — shared floor / course-building quests */
+    .hw-course {
+      --hw-accent: #00838f;
+      --hw-accent-dark: #006064;
+      --hw-panel: #e0f7fa;
+    }
+
+    .quest-code {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .mode-badge {
+      justify-self: end;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 3px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.25;
+      min-width: 1.65in;
+    }
+
+    .mode-badge .mode-icon {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .mode-solo .mode-badge {
+      background: var(--solo-bg);
+      color: var(--solo);
+      border-color: var(--solo);
+    }
+
+    .mode-party .mode-badge {
+      background: var(--party-bg);
+      color: var(--party);
+      border-color: var(--party);
+    }
+
+    .mode-flex .mode-badge {
+      background: var(--flex-bg);
+      color: var(--flex);
+      border-color: var(--flex);
+    }
+
+    .mode-exercise .mode-badge {
+      background: var(--exercise-bg);
+      color: var(--exercise);
+      border-color: var(--exercise);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .pill {
+      background: var(--panel);
+      border: 2px solid #c5cdd8;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .pill.hw-pill {
+      background: var(--hw-panel);
+      border-color: var(--hw-accent);
+      color: var(--hw-accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 12px;
+    }
+
+    .stars { color: #f57f17; letter-spacing: 2px; }
+
+    section.hardware {
+      background: var(--hw-panel);
+      border-color: var(--hw-accent);
+    }
+
+    section.hardware h2 { color: var(--hw-accent-dark); }
+
+    section.hardware dl {
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    section.hardware dt {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hw-accent-dark);
+    }
+
+    section.hardware dd {
+      margin: 2px 0 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    section {
+      background: var(--panel);
+      border: 2px solid #c5cdd8;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    section h2 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+    }
+
+    section:not(.hardware):not(.reward) h2 { color: var(--accent-dark); }
+
+    section p, section li {
+      font-size: 15px;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    section ul {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+
+    section li + li { margin-top: 6px; }
+
+    .objectives li {
+      list-style: none;
+      margin-left: -1.2em;
+      font-weight: 600;
+    }
+
+    .objectives li::before {
+      content: "☐ ";
+      font-size: 18px;
+      margin-right: 4px;
+    }
+
+    .objectives li.stretch {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .objectives li.stretch::before { content: "☆ ☐ "; }
+
+    .party-box {
+      border-color: var(--party);
+      background: #faf5fc;
+    }
+
+    .party-box h2 { color: var(--party); }
+
+    .mode-solo .party-box,
+    .mode-exercise .party-box { display: none; }
+
+    .pill.kind-pill {
+      background: var(--exercise-bg);
+      border-color: var(--exercise);
+      color: var(--exercise);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pill.starter-pill {
+      background: #e0f2f1;
+      border-color: #00897b;
+      color: #00695c;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pill.setup-pill {
+      background: #fff8e1;
+      border-color: #f9a825;
+      color: #e65100;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .victory {
+      border: 3px dashed var(--gold);
+      background: #fffde7;
+    }
+
+    .victory h2 { color: #f57f17; }
+
+    .reward {
+      margin-top: auto;
+      background: linear-gradient(135deg, #0090d9 0%, #006aa3 100%);
+      color: #fff;
+      border: none;
+      text-align: center;
+      padding: 14px 16px;
+    }
+
+    .reward h2 {
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .reward p {
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .reward .prize-icon {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .hint-screen {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 7.5in;
+      margin: 0 auto 16px;
+    }
+
+    .card-index {
+      max-width: 7.5in;
+      margin: 0 auto 24px;
+      padding: 16px 18px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+
+    .card-index h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .card-index .print-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.4;
+    }
+
+    .card-index section {
+      margin-bottom: 14px;
+      padding: 0;
+      background: transparent;
+      border: none;
+    }
+
+    .card-index section:last-child { margin-bottom: 0; }
+
+    .card-index h3 {
+      margin: 0 0 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .card-index ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+
+    .card-index a {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--panel);
+      border: 2px solid #c5cdd8;
+    }
+
+    .card-index a:hover {
+      border-color: var(--accent);
+      background: #eef6fc;
+    }
+
+    .card-index a.index-coach {
+      border-style: dashed;
+      color: var(--muted);
+      background: #fff8e1;
+    }
+
+  .card.coach-template {
+    border: 3px dashed #c9a227;
+    box-shadow: 0 2px 16px rgba(201, 162, 39, 0.15);
+  }
+
+  .card.coach-template .card-header {
+    background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+  }
+
+  .card.coach-template .mode-badge {
+    background: #5d4037;
+    color: #fff;
+    border-color: #3e2723;
+  }
+
+  .coach-banner {
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: #4e342e;
+    background: #fffde7;
+    border: 2px solid #f9a825;
+    border-radius: 8px;
+  }
+
+  .coach-banner strong { color: #e65100; }
+
+    .card-index a.index-sample {
+      opacity: 0.85;
+    }
+
+    .card-index .back-top {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.3in;
+      }
+
+      body { background: #fff; padding: 0; }
+
+      .hint-screen,
+      .card-index,
+      .back-top,
+      #template { display: none !important; }
+
+      .card {
+        box-shadow: none;
+        margin: 0;
+        border-radius: 0;
+        border-width: 2px;
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        height: auto;
+        padding: 0.15in 0.22in 0.12in;
+        gap: 0.07in;
+        page-break-after: always;
+        page-break-inside: avoid;
+      }
+
+      .card-header {
+        padding-bottom: 6px;
+        border-bottom-width: 3px;
+      }
+
+      h1 {
+        font-size: 21px;
+        margin-top: 2px;
+      }
+
+      .quest-code { font-size: 10px; }
+
+      .mode-badge {
+        padding: 6px 10px;
+        font-size: 11px;
+        min-width: 1.15in;
+        border-width: 2px;
+      }
+
+      .mode-badge .mode-icon {
+        font-size: 16px;
+        margin-bottom: 2px;
+      }
+
+      .meta-row {
+        font-size: 11px;
+        gap: 4px 8px;
+      }
+
+      .pill {
+        padding: 2px 8px;
+        border-width: 1.5px;
+      }
+
+      .pill.hw-pill { font-size: 10px; }
+
+      section {
+        padding: 6px 9px;
+        border-radius: 6px;
+        border-width: 1.5px;
+      }
+
+      section h2 {
+        font-size: 10px;
+        margin-bottom: 4px;
+        letter-spacing: 0.06em;
+      }
+
+      section p,
+      section li {
+        font-size: 11.5px;
+        line-height: 1.32;
+      }
+
+      section li + li { margin-top: 2px; }
+
+      section.hardware dl { gap: 4px; }
+
+      section.hardware dt { font-size: 9px; }
+
+      section.hardware dd {
+        font-size: 11px;
+        line-height: 1.32;
+      }
+
+      .objectives li::before {
+        font-size: 14px;
+        margin-right: 2px;
+      }
+
+      section.reward {
+        padding: 8px 10px;
+      }
+
+      .reward h2 { margin-bottom: 4px; }
+
+      .reward p {
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .reward .prize-icon {
+        font-size: 16px;
+        margin-bottom: 2px;
+      }
+
+      section.party-box {
+        padding: 5px 8px;
+      }
+
+      section.party-box h2 { color: var(--party); }
+
+      section.briefing p,
+      section.victory p {
+        font-size: 11.5px;
+        line-height: 1.32;
+      }
+
+      /* Same compact layout for every quest card (solo, party, flex, exercise). */
+    }
+  </style>
+</head>
+<body>
+
+<nav class="card-index" id="index" aria-label="Challenge card index">
+  <h2>Robot club challenge cards</h2>
+  <p class="print-note">Click a quest to jump to that card. Print: <strong>100% scale</strong>, <strong>Portrait</strong>, margins <strong>Default</strong> or <strong>Minimum</strong> (one card per page). Use Print preview on <code>#ev3-01</code> before laminating. EV3: <a href="https://brickcode.org/">brickcode.org</a> · micro:bit: <a href="https://microbit.org/code">microbit.org/code</a></p>
+
+  <section>
+    <h3>EV3</h3>
+    <ul>
+      <li><a href="#ev3-01">EV3-01 Driver’s License</a></li>
+      <li><a href="#ev3-02">EV3-02 Sumo Showdown</a></li>
+      <li><a href="#ev3-03">EV3-03 Gear Bot Hill Climb</a></li>
+      <li><a href="#ev3-04">EV3-04 Into Orbit Mission</a></li>
+      <li><a href="#ev3-05">EV3-05 Robot Dance Duo</a></li>
+      <li><a href="#ev3-06">EV3-06 Pybricks Python Gauntlet (advanced)</a></li>
+      <li><a href="#course-01">COURSE-01 Maze &amp; Obstacle (EV3 or RVR)</a></li>
+    </ul>
+  </section>
+  <section>
+    <h3>Sphero RVR</h3>
+    <ul>
+      <li><a href="#rvr-01">RVR-01 Strobe &amp; Home Run</a></li>
+      <li><a href="#course-01">COURSE-01 Maze &amp; Obstacle Architects</a></li>
+    </ul>
+  </section>
+  <section>
+    <h3>micro:bit</h3>
+    <ul>
+      <li><a href="#mb-0b">MB-0B Name Badge (starter)</a></li>
+      <li><a href="#mb-00">MB-00 Step Counter (starter)</a></li>
+      <li><a href="#mb-01">MB-01 Max–Min Thermometer</a></li>
+      <li><a href="#mb-02">MB-02 Egg &amp; Spoon Race</a></li>
+      <li><a href="#mb-03">MB-03 Silly Stopwatch</a></li>
+      <li><a href="#mb-04">MB-04 Sock Sensor Showdown</a></li>
+      <li><a href="#mb-05">MB-05 Heads Guess!</a></li>
+      <li><a href="#mb-06">MB-06 Hot Potato</a></li>
+      <li><a href="#mb-07">MB-07 Kick Strength Logger</a></li>
+      <li><a href="#mb-08">MB-08 Hot or Cold</a></li>
+      <li><a href="#mb-09">MB-09 Club Vote!</a></li>
+      <li><a href="#mb-10">MB-10 Python Ideas Challenge (advanced)</a></li>
+      <li><a href="#mb-11">MB-11 Make It Code It Wildcard</a></li>
+    </ul>
+  </section>
+  <section>
+    <h3>Chromebook programming</h3>
+    <ul>
+      <li><a href="#prog-01">PROG-01 Rocket Launch</a></li>
+      <li><a href="#prog-02">PROG-02 Escape the Maze</a></li>
+    </ul>
+  </section>
+  <section>
+    <h3>Other</h3>
+    <ul>
+      <li><a href="#tb-01" class="index-sample">TB-01 Print Shop (sample)</a></li>
+      <li><a href="#template" class="index-coach">Coach worksheet (author new quests)</a></li>
+    </ul>
+  </section>
+  <section>
+    <h3>Coach help</h3>
+    <ul>
+      <li><a href="troubleshooting.html">Troubleshooting</a> (micro:bit, EV3, RVR, …)</li>
+    </ul>
+  </section>
+</nav>
+
+<p class="hint-screen">Coaches adding missions: use the worksheet at <a href="#template">#template</a> and <a href="FORMAT.md">FORMAT.md</a>. Students never need this page—it is hidden when you print.</p>
+
+<!-- ========== COACH WORKSHEET — duplicate in HTML to add a quest (not printed) ========== -->
+<article class="card mode-solo hw-ev3 coach-template" id="template">
+  <p class="coach-banner"><strong>Coach worksheet only</strong> — not a quest for kids. Draft your mission text here, or duplicate this card in <code>challenge-cards.html</code> when you’re ready to publish (see README.md + FORMAT.md). This page is <strong>hidden when printing</strong> so it won’t waste a laminated sheet.</p>
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · XX-00</div>
+      <h1>New quest title (replace before publishing)</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">📋</span>
+      COACH<br>WORKSHEET
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">Platform (pick one)</span>
+    <span class="pill"><span class="stars">★★☆</span> Difficulty</span>
+    <span class="pill">⏱ ~__ min</span>
+    <span class="pill">👤 solo or team size</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>EV3 · micro:bit · Sphero RVR · Toybox 3 · or Chromebook exercise — match your club kit.</dd></div>
+      <div><dt>Grab</dt><dd>What to take from the shelf (tub name, cables, charged battery, etc.).</dd></div>
+      <div><dt>Software</dt><dd>EV3 → <strong>BrickCode</strong> (brickcode.org) · micro:bit blocks → microbit.org/code · micro:bit Python → python.microbit.org/v/3 · RVR → Sphero Edu web · Chromebook → club editor link.</dd></div>
+      <div><dt>Safety</dt><dd>Non-negotiables for this platform.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>What happened? What must your robot do? Keep it short and exciting.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Must-do objective one (observable).</li>
+      <li>Must-do objective two.</li>
+      <li class="stretch">Stretch: optional bonus flair.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>What coaches tape down / place on the table.</li>
+      <li>Which tub and sensors are allowed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Fair-play rule (hands off the robot during a run, etc.).</li>
+      <li>Reset rule if the field gets bumped.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Team size, scoring, and tie-breakers (party / flex only).</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “I finished every must-do objective.” Show your working project / run / print. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🏆</span>
+    <h2>Reward</h2>
+    <p>Complete the Victory check to claim a <strong>Mission Prize</strong> from the coach (while supplies last).</p>
+  </section>
+</article>
+
+<!-- ========== EV3 — Driver's license (3 driving tests) ========== -->
+<article class="card mode-solo hw-ev3" id="ev3-01">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · EV3-01</div>
+      <h1>EV3 Driver’s License</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">EV3</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~60 min</span>
+    <span class="pill">👤 1 builder</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>LEGO MINDSTORMS EV3</dd></div>
+      <div><dt>Grab</dt><dd><strong>Driving Base</strong> tub (club pick list); add sensors as needed—gyro helps Test 1; ultrasonic for Test 2; color sensor (down or forward) for Test 3.</dd></div>
+      <div><dt>Reference</dt><dd>LEGO Education EV3 building instructions — Driving Base &amp; sensor add-ons (coach link or tub QR if posted)</dd></div>
+      <div><dt>Software</dt><dd><strong>BrickCode</strong> — brickcode.org. One program per test, or one menu program on the brick, is fine.</dd></div>
+      <div><dt>Safety</dt><dd>Hands off during scored runs; ultrasonic “wall” should be a board or box, not a person.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Before you’re road-ready, the club DMV has <strong>three tests</strong>. Pass them all to earn your <strong>EV3 Driver’s License</strong>. You may rebuild or re-sensor between tests—different Driving Base add-ons are encouraged!</p>
+  </section>
+
+  <section>
+    <h2>License tests</h2>
+    <ul class="objectives">
+      <li><strong>Test 1 — Route:</strong> Drive a <strong>circle or square</strong> and finish back at <strong>home base</strong> (same spot/orientation within one robot length). Gyro turns or careful timing both OK.</li>
+      <li><strong>Test 2 — Parking:</strong> Drive toward a wall or box and <strong>stop within 10&nbsp;cm</strong> (about four fingers)—no bump. Use the <strong>ultrasonic</strong> sensor if you have one.</li>
+      <li><strong>Test 3 — Color stop:</strong> Drive forward until the robot detects <strong>black</strong> tape (or another color the coach assigns) and <strong>stops on it</strong>. Color sensor required.</li>
+      <li class="stretch">Show all three runs on the brick, or play a “licensed!” sound when Test 3 passes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li><strong>Home base:</strong> taped “H” or square in the test lane for Test 1 start/finish.</li>
+      <li><strong>Wall stop:</strong> flat box or wall at the end of a straightaway; coach verifies ~10&nbsp;cm with a ruler.</li>
+      <li><strong>Color line:</strong> black tape strip (or blue/green if coach picks one color for the session).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Each test gets up to <strong>three tries</strong>; coach signs the box when you pass.</li>
+      <li>No pushing the robot during a scored run; reposition only between tries.</li>
+      <li>Test 2 fail = touched the wall; Test 3 fail = overshoot with no stop on the color.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Driver’s License complete.” Show passed Tests <strong>1, 2, and 3</strong> (coach may initial each on this card). Coach initials: ______ ______ ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🪪</span>
+    <h2>Reward</h2>
+    <p>Pass all three tests → club <strong>EV3 Driver’s License</strong> (coach sticker or certificate) plus <strong>candy</strong> or a <strong>high five</strong> (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== EV3 — Gear Bot incline climb ========== -->
+<article class="card mode-solo hw-ev3" id="ev3-03">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · EV3-03</div>
+      <h1>Gear Bot Hill Climb</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">EV3</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~75 min</span>
+    <span class="pill">👤 1 builder</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>LEGO MINDSTORMS EV3 Core Set (45544)</dd></div>
+      <div><dt>Grab</dt><dd>Parts to build the official <strong>Gear Bot</strong> sample (ball wheel, EV3 frames, <strong>gear down</strong> for more torque—not in a single club tub; print/PDF from LEGO).</dd></div>
+      <div><dt>Reference</dt><dd>education.lego.com/en-us/product-resources/mindstorms-ev3/downloads/building-instructions/ · lesson: Make It Move Up an Incline (Gear Bot solution)</dd></div>
+      <div><dt>Software</dt><dd><strong>BrickCode</strong> — brickcode.org. Drive motors B &amp; C forward (sample uses full power ~13 s)—tune time for your ramp length.</dd></div>
+      <div><dt>Safety</dt><dd>Keep hands clear; if the bot slips backward, stop the program before it falls off the ramp.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Hill climb time! Build the LEGO <strong>Gear Bot</strong>—geared <strong>down</strong> so the motors push harder (trade speed for torque). Program it to drive up the club ramp as far as you can. Tweak gears or power like a real engineer: one change, then test again.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Build the <strong>Gear Bot</strong> from the Design Engineering / incline project (ball wheel + frame + geared drive).</li>
+      <li>Program a forward climb (both drive motors); bot must reach at least the <strong>coach mark</strong> on the ramp without falling off sideways.</li>
+      <li class="stretch">Log three trials (ramp angle or books stacked, gear notes, pass/fail)—try one improvement and test again.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>~1&nbsp;m board or sturdy ramp; coach sets incline with blocks/books (same angle for everyone today).</li>
+      <li>Start line at the bottom; tape a “summit” line partway up—move it higher only after most climbers succeed.</li>
+      <li>Charged EV3 battery; low center of gravity—don’t stack heavy bricks high on the bot.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Up to <strong>three official runs</strong> per builder; fix/build between runs, not during a run.</li>
+      <li>No pushing the robot—motor power and mechanics only.</li>
+      <li>Custom bots OK if they use a clear <strong>gear-down</strong> idea and pass coach inspection (Gear Bot is the recommended path).</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Gear Bot Hill Climb complete.” Show one successful run past the coach mark. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Reach the coach mark on a legal run → <strong>candy</strong> or a <strong>high five</strong> (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== EV3 — Into Orbit mission board (run first for mat setup) ========== -->
+<article class="card mode-solo hw-ev3" id="ev3-04">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · EV3-04</div>
+      <h1>Into Orbit Mission</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">EV3</span>
+    <span class="pill setup-pill">Board setup</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~45 min</span>
+    <span class="pill">👤 1–2 · robot team</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>LEGO MINDSTORMS EV3 + <strong>Into Orbit</strong> mission mat &amp; models</dd></div>
+      <div><dt>Grab</dt><dd>Driving Base (or competition robot); attachments for the mission coach assigns; gyro/color sensors help on many paths.</dd></div>
+      <div><dt>Reference</dt><dd>firstinspires.org → FLL past challenges → <strong>2018/19 INTO ORBIT</strong> (mission model building instructions, challenge PDF)</dd></div>
+      <div><dt>Software</dt><dd><strong>BrickCode</strong> — brickcode.org (mission program on your Driving Base or competition robot).</dd></div>
+      <div><dt>Club tip</dt><dd>Run this quest <strong>first</strong> when the mat goes down—confirms models, ramp, and base are correct before harder missions.</dd></div>
+      <div><dt>Safety</dt><dd>Hands clear of mission models; stop if the robot tangles in the field.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Welcome to the <strong>Into Orbit</strong> field! Your coach will assign <strong>one mission</strong> from the season (M01–M15). Default for board checkout: <strong>M01 Space Travel</strong>—if payloads roll cleanly down the ramp, the mat is probably built right. Score the mission the way FLL intended, or the simplified club goal on this card.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li><strong>Board checkout:</strong> With a coach, confirm mission models match the Into Orbit instructions and the mat is flat, secured, and clear around base.</li>
+      <li><strong>Mission run:</strong> Complete the coach-assigned mission. <em>Default M01:</em> from base, start at least <strong>one</strong> payload cart rolling down the space travel ramp so it moves <strong>independently</strong> past the first track connection.</li>
+      <li class="stretch">Try a second mission (examples: <strong>M04</strong> crater crossing east→west, <strong>M11</strong> escape velocity hit)—or improve your M01 score with more payloads.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Full Into Orbit mat on a level table; space travel ramp aligned and locked per model instructions.</li>
+      <li>Coach posts today’s mission number (M01 unless the table is already verified).</li>
+      <li>Keep spare mission model pieces at the coach table for quick repairs.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Follow <strong>Into Orbit</strong> allowed methods for your mission (coach has the challenge PDF).</li>
+      <li>One robot at a time on the mat unless coach runs a practice dual session.</li>
+      <li>Up to <strong>three runs</strong>; best result counts for club scoring.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Into Orbit complete.” Name your mission (example: M01) and show the scored result or club goal. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Pass board checkout + mission goal → <strong>candy</strong> or a <strong>high five</strong> (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== RVR — Strobe light & return home (Sphero Edu web) ========== -->
+<article class="card mode-solo hw-rvr" id="rvr-01">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · RVR-01</div>
+      <h1>Strobe &amp; Home Run</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">Sphero RVR</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~35 min</span>
+    <span class="pill">👤 1 pilot + Chromebook</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>Sphero RVR (charged)</dd></div>
+      <div><dt>Grab</dt><dd>Your <strong>Chromebook</strong>, RVR, USB charge cable if needed; taped <strong>home base</strong> on the floor.</dd></div>
+      <div><dt>Software</dt><dd><strong>Sphero Edu</strong> on your Chromebook — edu.sphero.com/code (Web Bluetooth to connect).</dd></div>
+      <div><dt>Reference</dt><dd>edu.sphero.com/code · Lights category → <strong>Strobe</strong> block; Drive / Roll blocks for movement</dd></div>
+      <div><dt>Safety</dt><dd>Drive on the floor only; keep away from feet and cords; stay inside the club driving zone.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Light show patrol! Program your RVR on <strong>Sphero Edu</strong>: run a <strong>strobe</strong> on the main LEDs, drive a loop around the course, then roll back to <strong>home base</strong> and stop. You bring the Chromebook—we bring the robot.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>In Block canvas, add a <strong>Strobe</strong> (pick color, period, and blink count) and connect to your RVR; confirm it runs when the program starts.</li>
+      <li>Program <strong>drive or roll</strong> blocks so RVR leaves home base, travels around a coach marker or cone, and returns with its body fully inside the home tape.</li>
+      <li class="stretch">Strobe during the whole trip, or change strobe color when you reach home; fine-tune distances in centimeters.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Tape a home base (~12″ square); optional cone or chair leg to “drive around.”</li>
+      <li>Flat floor lane; coach helps first-time <strong>Connect robot</strong> in the web app.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Program on your Chromebook—no copying another pilot’s program unless you both understand it.</li>
+      <li>Up to <strong>three runs</strong> to tune distances; coach may allow one manual reposition between tries.</li>
+      <li>If Bluetooth drops, reconnect and run again—don’t chase the RVR while it’s moving.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Strobe and Home Run complete.” One full run: strobe visible + return to home base stopped inside the tape. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives → <strong>candy</strong> or a <strong>high five</strong> from the coach (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== EV3 or RVR — student-built maze / obstacle course ========== -->
+<article class="card mode-flex hw-course" id="course-01">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · COURSE-01</div>
+      <h1>Maze &amp; Obstacle Architects</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">⚔</span>
+      SOLO OR<br>PARTY
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">EV3</span>
+    <span class="pill hw-pill" style="background:var(--hw-panel);border-color:var(--hw-accent)">or RVR</span>
+    <span class="pill"><span class="stars">★★★</span> Creative</span>
+    <span class="pill">⏱ ~50–60 min</span>
+    <span class="pill">👤 1–4 · build + code</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd><strong>LEGO MINDSTORMS EV3</strong> <em>or</em> <strong>Sphero RVR</strong> (pick one robot for this quest—not both)</dd></div>
+      <div><dt>Grab</dt><dd><strong>EV3:</strong> Driving Base or small rover, USB, charged battery, color sensor helpful for line mazes. <strong>RVR:</strong> Chromebook, charged RVR.</dd></div>
+      <div><dt>Build supplies</dt><dd>Club <strong>orange LEGO bricks</strong> (walls, gates, chicanes), masking tape for Start/Finish lines, optional cones—<strong>you</strong> design the layout on the floor.</dd></div>
+      <div><dt>Software</dt><dd><strong>EV3:</strong> BrickCode — brickcode.org (line follow, turns, sensors). <strong>RVR:</strong> Sphero Edu — edu.sphero.com/code (drive / roll / headings).</dd></div>
+      <div><dt>Safety</dt><dd>Courses stay in the club floor zone; no trip hazards across walkways; coach signs off before first run.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Be the game designer! Sketch and build a <strong>maze or obstacle course</strong> with club <strong>orange bricks</strong>—walls, gates, zigzags, and narrow passages on the floor (tape marks Start and Finish). Then program <strong>your</strong> EV3 or RVR to drive it <strong>start → finish</strong> without shortcuts. Harder courses earn bragging rights; clean runs earn candy.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li><strong>Design:</strong> Draw a simple map (boxes and arrows OK). Build the course with <strong>orange LEGO blocks</strong> plus tape lines so it has a clear <strong>Start</strong> and <strong>Finish</strong> and at least <strong>three</strong> distinct features (example: brick wall corner, narrow gate, stop box).</li>
+      <li><strong>Coach check:</strong> Walk the coach through your layout—fix anything unsafe or impossible before coding.</li>
+      <li><strong>Code &amp; run:</strong> Program your robot to complete the course from Start to Finish in one run (EV3: line follow, timed turns, or sensor stops; RVR: distance/heading blocks). Up to <strong>three tries</strong> to tune.</li>
+      <li class="stretch">Swap with another team: they attempt <em>your</em> course with <em>their</em> program—or add a timed leaderboard on the whiteboard.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>One course per team (~4×6 ft minimum); label Start/Finish with tape; stack orange bricks for walls (stable bases—don’t build taller than coach height rule).</li>
+      <li>EV3: optional dark tape <em>path</em> between orange walls if using the color sensor to follow a line.</li>
+      <li>RVR: measure distances in cm in Sphero Edu; gaps between orange walls must fit the rover (coach checks width).</li>
+      <li>When done, sort orange bricks back into the club tub.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li><strong>No hands on the robot</strong> during a scored run—reset only at Start between tries.</li>
+      <li>Do not block other teams’ lanes; peel up tape and <strong>return orange bricks</strong> to the tub when your slot ends.</li>
+      <li>Courses must be completable in under <strong>2 minutes</strong> or coach asks you to simplify.</li>
+      <li>Borrowing another team’s program is OK only if everyone on your team can explain it.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Split roles: <strong>architects</strong> (orange-block layout) + <strong>programmers</strong> (code)—everyone does both at least once across two rounds.</li>
+      <li>After you pass your own course, tour the room and vote for “most creative layout” (coach tie-breaker).</li>
+      <li>Challenge run: another club member’s RVR/EV3 attempts your course with <em>their</em> bot—still counts as your stretch if they finish.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Course Architects complete.” Show your map, the built course, and one successful Start→Finish run. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Coach-approved course + completed run → <strong>candy</strong> or a <strong>high five</strong> (your choice). Win “most creative” table vote → <strong>bonus sticker</strong> when available.</p>
+  </section>
+</article>
+
+<!-- ========== EV3 — Sumo bots (two-player party) ========== -->
+<article class="card mode-party hw-ev3" id="ev3-02">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · EV3-02</div>
+      <h1>Sumo Showdown</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">👥</span>
+      PARTY<br>QUEST
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">EV3</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~50 min</span>
+    <span class="pill">👥 2 · head-to-head</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>LEGO MINDSTORMS EV3</dd></div>
+      <div><dt>Grab</dt><dd>Driving Base tub (or compact push-bot build); front color sensor recommended for the ring edge.</dd></div>
+      <div><dt>Software</dt><dd><strong>BrickCode</strong> — brickcode.org. Drive + push program; use the color sensor to detect <strong>blue tape</strong> at the border and stop—don’t drive yourself out!</dd></div>
+      <div><dt>Safety</dt><dd>Low, wide bots only—no flipping. Hands off once the coach says “Fight!” Keep fingers away from wheels.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Build a <strong>sumo bot</strong> and shove your rival out of the ring! The dohyo is a taped battle zone on the table. Stay inside the lines—<strong>look for blue tape</strong> at the edge, stop before you cross, or you’re out. Push the other bot out to score. <strong>First to 3 points</strong> wins the match!</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Build and program a sumo-style bot that can push (sturdy bumper, good traction, simple driver program or remote start).</li>
+      <li>Use the <strong>color sensor</strong> (or coach edge rule) so your bot stops on <strong>blue tape</strong> instead of leaving the ring on its own.</li>
+      <li class="stretch">Win a regulation match <strong>3 points</strong> against one club opponent (see Party rules).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Ring: taped rectangle or circle on a low table; <strong>blue tape</strong> marks the out-of-bounds line (calibrate color sensor on it before matches).</li>
+      <li>Start positions: bots on opposite sides, wheels behind the inner start line.</li>
+      <li>Coach with a score card 0–0, first to 3.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li><strong>Point</strong> when any part of the opponent’s bot crosses the outer edge (past the blue boundary).</li>
+      <li><strong>You’re out</strong> this round if <em>your</em> bot crosses the blue edge—no point for you; opponent scores if you fall out first.</li>
+      <li>No hands on robots during a round; coach resets bots after each point.</li>
+      <li>If both bots leave the ring, no point—reset and replay the round.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Exactly <strong>two players</strong> per match; swap opponents after a match if others are waiting.</li>
+      <li>Best-of: <strong>first to 3 points</strong> wins the match (not necessarily 3 rounds—points add up).</li>
+      <li>Round ends when one bot is out or coach calls time (~60 s)—then reset in start zones.</li>
+      <li>Extra parts allowed only if both players agree before the match (keep builds similar size).</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Match winner tells a coach: “Sumo Showdown—3 points.” Show the final score. Both players must have built a legal bot and played the full match. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p><strong>First to 3 points</strong> in a regulation match → <strong>candy</strong> or a <strong>high five</strong> from the coach (winner’s choice).</p>
+  </section>
+</article>
+
+<!-- ========== EV3 — Synchronized robot dance (two-player party) ========== -->
+<article class="card mode-party hw-ev3" id="ev3-05">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · EV3-05</div>
+      <h1>Robot Dance Duo</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">👥</span>
+      PARTY<br>QUEST
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">EV3</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~40 min</span>
+    <span class="pill">👥 2 · one robot each</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>2× LEGO MINDSTORMS EV3</dd></div>
+      <div><dt>Grab</dt><dd>Two Driving Bases (or matching small bots); charged batteries; space on the floor for a “dance floor.”</dd></div>
+      <div><dt>Software</dt><dd><strong>BrickCode</strong> — brickcode.org. Programs with moves, spins, and optional brick sounds or pictures—sync beats with <code>pause</code> / wait blocks.</dd></div>
+      <div><dt>Safety</dt><dd>Low speed on the dance floor; stop if robots might collide—leave arm’s-length spacing in choreography.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>It’s showtime! You and a partner each program a robot, then perform a <strong>synchronized dance</strong>—same moves at the same time, or mirror moves that still look planned. Coaches pick the music (or count “5-6-7-8!”). Style points welcome; crashing bots is not.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Together, plan at least <strong>four dance moves</strong> (forward, back, turn, spin, wiggle, etc.) both robots will do in the <strong>same order</strong>.</li>
+      <li>Each person programs their own EV3; start routines together on coach count so moves stay <strong>in sync</strong> for at least <strong>30 seconds</strong>.</li>
+      <li class="stretch">Add matching sounds or display images on both bricks, or a short finale pose (stop + cheer).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Tape a shared “dance floor” (~4×6 ft); start lines side by side facing the same way.</li>
+      <li>Optional: Bluetooth speaker for club-safe music at low volume.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>No pushing or ramming—this is dance, not sumo.</li>
+      <li>If a robot goes wild, pick it up and restart once; third restart = coach helps debug.</li>
+      <li>Both partners must touch their programs (each person codes their bot).</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Exactly <strong>two dancers</strong> per performance; audience can clap but not drive.</li>
+      <li>Coach scores: <strong>sync</strong> (together?), <strong>complete</strong> (30 s?), <strong>fun</strong> (creative?). All three = full candy!</li>
+      <li>Encore optional—swap partners next round if others are waiting.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Pair tells a coach: “Robot Dance Duo complete.” One synced performance for the coach. Coach initials: ______ ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives → <strong>candy for both</strong> dancers and bragging rights until next club (high fives encouraged!).</p>
+  </section>
+</article>
+
+<!-- ========== EV3 — Pybricks Python coding challenge (Coach Torretta / special firmware) ========== -->
+<article class="card mode-solo hw-ev3" id="ev3-06">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · EV3-06</div>
+      <h1>Pybricks Python Gauntlet</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">EV3</span>
+    <span class="pill kind-pill">Python</span>
+    <span class="pill setup-pill">Ask Coach Torretta</span>
+    <span class="pill"><span class="stars">★★★★★</span> Expert</span>
+    <span class="pill">⏱ ~60 min+</span>
+    <span class="pill">👤 1 coder</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>LEGO MINDSTORMS EV3 on <strong>Pybricks firmware</strong> (club loaner—not the same bricks as BrickCode night)</dd></div>
+      <div><dt>Grab</dt><dd><strong>Ask Coach Torretta first.</strong> You need a reserved EV3 with Pybricks installed, USB cable (or Bluetooth if coach sets it up), and whatever motors/sensors today’s challenge uses.</dd></div>
+      <div><dt>Software</dt><dd><strong>Pybricks Code</strong> on your Chromebook — code.pybricks.com (connect from the editor; coach helps the first time).</dd></div>
+      <div><dt>Reference</dt><dd>pybricks.com · Coach Torretta assigns the live <strong>coding challenge</strong> when you start.</dd></div>
+      <div><dt>Safety</dt><dd>Coach supervises this station; stop the program before picking up the robot; return the Pybricks brick when you finish.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Boss fight! Most club EV3s run <strong>BrickCode</strong> on stock firmware—this quest is different. Coach Torretta lends an EV3 flashed for <strong>Pybricks</strong> and gives you a <strong>Python coding challenge</strong> to beat in the browser. Write code at <strong>code.pybricks.com</strong>, run it on the real brick, and prove you can drive motors and sensors with text, not blocks.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Check in with <strong>Coach Torretta</strong>: get the Pybricks EV3, connect in <strong>code.pybricks.com</strong>, and run the coach’s short “hello hardware” test (display, motor twitch, or sensor read).</li>
+      <li>Complete today’s <strong>coding challenge</strong> using <strong>Python you write</strong> during club (task, course, or puzzle—coach explains on the spot).</li>
+      <li>Walk the coach through <strong>one part</strong> of your program (what a loop, function, or sensor read does).</li>
+      <li class="stretch">Beat the challenge under the coach’s time goal, or add one improvement after your first successful run.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Pybricks station away from BrickCode tables so the right brick goes to the right editor.</li>
+      <li>Coach posts challenge rules (start line, targets, forbidden shortcuts) before the clock starts.</li>
+      <li>Keep USB routed safely; if Bluetooth is used, pair only the coach-assigned brick.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li><strong>Do not</strong> flash or update firmware yourself—Coach Torretta maintains these bricks.</li>
+      <li>Do not use a BrickCode/UF2 brick for this quest; do not put BrickCode programs on a Pybricks brick.</li>
+      <li>Stuck for 10 minutes? Ask for a hint; three hints max before “continue next week” is OK.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell <strong>Coach Torretta</strong>: “Pybricks Gauntlet complete.” Demo the challenge result on the brick and point to the main Python you wrote. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🏆</span>
+    <h2>Reward</h2>
+    <p>Pass the coach’s challenge → <strong>double candy</strong>, a <strong>Python boss</strong> sticker (while supplies last), and your name on the club gauntlet board.</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit STARTER — Name badge (lesson 1) ========== -->
+<article class="card mode-solo hw-microbit" id="mb-0b">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-0B</div>
+      <h1>Name Badge</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill starter-pill">Starter</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~20 min</span>
+    <span class="pill">👤 1 builder</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit</dd></div>
+      <div><dt>Grab</dt><dd>micro:bit, USB cable; optional battery pack + tape/ribbon to wear as a badge (no safety pins—metal can damage the board).</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — club <strong>Name badge</strong> lesson (your first program + download).</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/teach/lessons/name-badge/</dd></div>
+      <div><dt>Safety</dt><dd>Wear badge lanyard safely; keep battery cable where it won’t snag.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Introduce yourself in lights! The micro:bit is a tiny computer—you’ll write a short <strong>program</strong> (a sequence of instructions) so the LED display scrolls <strong>your name</strong>. Flash it to the board and you’ve got a digital name badge.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>In the blocks editor, use <code>show string</code> with <strong>your first name</strong> (or nickname)—in a <code>forever</code> loop so it keeps scrolling, <em>or</em> on <strong>button A</strong> if your coach teaches it that way.</li>
+      <li><strong>Download</strong> to the micro:bit and show a coach your name scrolling on the real LEDs (simulator first is OK).</li>
+      <li class="stretch">Add a <code>show icon</code> face, a second message about you, or tape the board to a paper badge to wear.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Laptops on microbit.org/code; coaches help with USB / Download the first time.</li>
+      <li>Optional craft table: paper, markers, string—decorate a wearable badge.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Use club-friendly names on the display (coach can ask you to edit).</li>
+      <li>This is a <strong>starter</strong> quest—ask mentors if Download or the simulator is new to you.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Name Badge complete.” Show your name on the micro:bit LEDs after download. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives → <strong>candy</strong> or a <strong>high five</strong> from the coach (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit STARTER — Step counter (club lesson) ========== -->
+<article class="card mode-solo hw-microbit" id="mb-00">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-00</div>
+      <h1>Step Counter</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill starter-pill">Starter</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~25 min</span>
+    <span class="pill">👤 1 builder</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit</dd></div>
+      <div><dt>Grab</dt><dd>micro:bit, USB cable; <strong>battery pack</strong> if you will walk with it (sock, shoe, or hand).</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — follow the club <strong>Step counter</strong> lesson (variables + accelerometer).</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/teach/lessons/step-counter/</dd></div>
+      <div><dt>Safety</dt><dd>Secure the board if you strap it to a shoe; don’t trip—walk in the clear zone only.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Your first fitness tracker! Use a <strong>variable</strong> to remember your step count and the <strong>accelerometer</strong> to detect shakes as you move. Update the count first, <em>then</em> show the number on the LEDs—that order matters!</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Create a <code>steps</code> variable set to <strong>0</strong> on start; on <strong>shake</strong>, add 1 and <code>showNumber(steps)</code> after you update the variable.</li>
+      <li>Flash to your board and reach at least <strong>10 steps</strong> (walk, jog in place, or shake safely) so the display shows it worked.</li>
+      <li class="stretch">Show steps on a button press, reset with A+B, or use a <code>forever</code> loop + <code>stopAnimation</code> so counting keeps up when you move faster (see lesson hints).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Laptops on microbit.org/code; simulator OK for steps 1–6, then flash for the walk test.</li>
+      <li>Clear aisle for a short lap if testing real steps with a battery pack.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>New to the editor? Ask a coach or mentor—this quest is meant as your <strong>micro:bit starter</strong>.</li>
+      <li>Don’t count shakes by spamming the simulator button unless you’re testing; coach may ask for a real walk demo.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Step Counter complete.” Show the board at <strong>10+</strong> steps after moving. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives → <strong>candy</strong> or a <strong>high five</strong> from the coach (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Max-min thermometer (official project) ========== -->
+<article class="card mode-solo hw-microbit" id="mb-01">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-01</div>
+      <h1>Max–Min Thermometer</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~30 min</span>
+    <span class="pill">👤 1 builder</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit</dd></div>
+      <div><dt>Grab</dt><dd>micro:bit, USB cable, laptop; battery pack optional for roaming tests.</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — build the <strong>Max-min thermometer</strong> project (coach helps flash the first time).</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/projects/make-it-code-it/max-min-thermometer/</dd></div>
+      <div><dt>Safety</dt><dd>Low voltage only; don’t pinch cables in laptop hinges; warm the board gently (hands OK)—no stoves or hot water.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Weather station duty! Your micro:bit has a temperature sensor inside. Code it to remember the <strong>lowest</strong> and <strong>highest</strong> readings while it runs—then report the records on demand like a real min–max thermometer.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Flash a working program: a dot appears on the LEDs every few seconds so you know it is still measuring.</li>
+      <li>Change the temperature at least once (warm it in your hands, fan it, or move near a window)—then press <strong>A</strong> to scroll the <strong>minimum</strong> °C and <strong>B</strong> to scroll the <strong>maximum</strong> °C.</li>
+      <li class="stretch">Compare one reading to a room thermometer or add an “Improve it” idea from the project page (Fahrenheit, radio, or accuracy check).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Laptops on microbit.org/code; USB connected for coding, then battery pack if you roam.</li>
+      <li>Optional: desk fan, ice pack in a bag, or doorway to a cooler hall—for visible min/max changes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Use the club project steps (variables for current, max, and min; update when readings go lower or higher).</li>
+      <li>Reset by re-flashing or restarting the program if you want a fresh min/max trial.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Max–Min Thermometer complete.” Show the heartbeat dot, then A and B scrolling different min and max numbers after a temperature change. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🏆</span>
+    <h2>Reward</h2>
+    <p>Complete both must-do objectives for a <strong>Mission Prize</strong> from the coach. Finish the <strong>stretch</strong> for a <strong>bonus sticker</strong> (while supplies last).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Egg and Spoon race (2+ players) ========== -->
+<article class="card mode-party hw-microbit" id="mb-02">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-02</div>
+      <h1>Egg &amp; Spoon Race</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">👥</span>
+      PARTY<br>QUEST
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~25 min</span>
+    <span class="pill">👥 2+ · coder + walker (or teams)</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit</dd></div>
+      <div><dt>Grab</dt><dd>One micro:bit per team, battery pack (required for the walk), USB for flashing; optional cardboard “spoon” tray to rest hands on.</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — open the <strong>Egg and Spoon race</strong> example and flash (teams may tweak after the basic race works).</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/teach/lessons/ (club Egg &amp; Spoon example — ask a coach if you need the direct link)</dd></div>
+      <div><dt>Safety</dt><dd>Walk, don’t run; clear floor lane; hold the board over soft carpet so a drop is a fumble, not a crash.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Field day! The micro:bit is the <strong>egg</strong> and your hand is the <strong>spoon</strong>. Tilt moves the dot on the LED grid—walk smoothly from Start to Finish and keep the egg near the center. Too much bounce or speed and you’ll “crack” the egg at the edge of the screen!</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>As a team, flash the Egg and Spoon program so a dot starts in the middle and moves when you tilt the board (accelerometer).</li>
+      <li><strong>Walker</strong> completes the floor course while <strong>coder / coach buddy</strong> watches the LEDs—no “cracked egg” (dot on the outer row or column) until after the finish line.</li>
+      <li class="stretch">Add a rule in code or on paper: buzzer/icon when the egg hits the edge, or fastest clean run in your heat.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Tape a 10–15 ft walking lane indoors; Start and Finish lines.</li>
+      <li>Roles: minimum <strong>2</strong> per team (one flashes &amp; resets, one walks; swap roles for a second try).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Walker holds the micro:bit flat like a tray; no covering the LEDs.</li>
+      <li><strong>Cracked egg</strong> = lit dot reaches the edge row/column (x or y is 0 or 4)—stop, reset dot to center, return to Start.</li>
+      <li>Stay inside the taped lane; coaches call fouls.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Heats of 2–4 teams; each team gets two official runs.</li>
+      <li>Fastest <strong>clean</strong> run (finish with no crack on that run) wins the heat.</li>
+      <li>Tie: sudden-death short lane; first crack loses.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Team tells a coach: “Egg and Spoon complete.” Show one clean finish (dot never on the outer edge during the walk) or heat win. Both roles tried at least once. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🏆</span>
+    <h2>Reward</h2>
+    <p>Every team with a clean finish gets a <strong>prize ticket</strong>. Heat winners pick from the <strong>Mission Prize</strong> bin (while supplies last).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Stopwatch (solo or time silly club runs) ========== -->
+<article class="card mode-flex hw-microbit" id="mb-03">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-03</div>
+      <h1>Silly Stopwatch</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">⚔</span>
+      SOLO OR<br>PARTY
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~20 min</span>
+    <span class="pill">👤 solo · 👥 2+ (timer + performers)</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit</dd></div>
+      <div><dt>Grab</dt><dd>micro:bit, USB cable or battery pack; one board can time many people in party mode.</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — build the <strong>Stopwatch</strong> project and flash to the board.</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/projects/ (search <strong>Stopwatch</strong> in projects, or follow coach steps)</dd></div>
+      <div><dt>Safety</dt><dd>Silly runs stay safe: no running in crowded aisles; coach approves each “event” before you time it.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Club Olympics need a official timer! Program a stopwatch on your micro:bit—<strong>A</strong> starts the clock, <strong>B</strong> shows elapsed seconds. Fly solo to master the code, or team up and time other members doing something ridiculous (coach-approved, of course).</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Working stopwatch: press <strong>A</strong> to capture start time (<code>input.runningTime()</code>); press <strong>B</strong> to show elapsed <strong>seconds</strong> on the LEDs.</li>
+      <li>Complete one <strong>timed silly run</strong>—solo (time yourself) or party (time a friend)—start on “Go!”, stop when they finish the agreed stunt.</li>
+      <li class="stretch">Press <strong>B</strong> multiple times for lap checks, or run a “best of three” heat with the same stopwatch.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Coach posts a short menu of allowed silly events (examples: crab-walk 10 ft, keep-a-balloon-up, quote a tongue-twister without laughing).</li>
+      <li>Clear timing zone so the stopwatch holder can see the finish line.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Timer presses <strong>A</strong> when the coach says “Go!”; press <strong>B</strong> when the performer finishes (not early!).</li>
+      <li>Performers must do the stunt they announced—no switching mid-run.</li>
+      <li>Solo: test in the simulator first, then flash and time yourself once.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Roles: <strong>timekeeper</strong> (holds micro:bit) + <strong>performers</strong> (minimum 2 people at the table).</li>
+      <li>Each performer gets one official timed attempt per silly event; record seconds on a club score sheet.</li>
+      <li>Funniest clean finish (coach vote) can break ties—not always the fastest!</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Silly Stopwatch complete.” Demo A then B with a believable time, and name who you timed (yourself or a friend) and which silly event. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🏆</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives for a <strong>prize ticket</strong>. Party table with everyone timed once → draw for <strong>Mission Prize</strong> (while supplies last).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Plot acceleration / sock sensor (party; air punches only) ========== -->
+<article class="card mode-party hw-microbit" id="mb-04">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-04</div>
+      <h1>Sock Sensor Showdown</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">👥</span>
+      PARTY<br>QUEST
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~25 min</span>
+    <span class="pill">👥 2+ · one at a time</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit</dd></div>
+      <div><dt>Grab</dt><dd>micro:bit, battery pack, <strong>clean sock</strong> (board inside, battery secured—coach checks fit).</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — <strong>Plot acceleration</strong> (<code>plot bar graph</code> of accelerometer).</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/projects/make-it-code-it/ (plot acceleration activity — coach link optional)</dd></div>
+      <div><dt>Safety</dt><dd><strong>Never hit a person, pet, or object.</strong> Air punches and air kicks only, in the timing zone. Stop if the sock slips. Coach can veto any unsafe attempt.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Who’s got the most “pew pew” power—without hurting anyone? Slip the micro:bit in a sock, code a live <strong>acceleration bar graph</strong> on the LEDs, then take turns throwing slow-motion <strong>air</strong> punches or kicks. Highest peak wins the heat—targets are imaginary only!</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Flash a program that uses <code>led.plotBarGraph</code> with <code>input.acceleration</code> (try X for punches, Y for kicks—pick one mode per run).</li>
+      <li>With a coach watching, complete one legal air punch <em>or</em> air kick while teammates read the <strong>tallest bar</strong> you hit on the LED graph.</li>
+      <li class="stretch">Set a max value (for example 1000) so the graph scales better; or log data in the simulator first with “Show data.”</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Open “power zone” on the floor—no one standing in front of the kicker/puncher.</li>
+      <li>Score sheet: name, punch or kick, peak bar height (or coach estimate 1–5).</li>
+      <li>Sanitize or bring-your-own socks; bag micro:bits when done.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li><strong>Do not hit anyone or anything.</strong> Hands/feet stop in open air; no bags, walls, or friends as targets.</li>
+      <li>One performer in the zone at a time; everyone else stands behind the line.</li>
+      <li>Three official tries per person; best peak counts. Tie → one slow-motion retry.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Separate <strong>Punch bracket</strong> and <strong>Kick bracket</strong>, or pick one for the whole session.</li>
+      <li>Table votes “most controlled form” if two peaks tie—still no contact, ever.</li>
+      <li>Swap sock liner or use a fresh sock between players if your club requires it.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Sock Sensor complete.” Show the bar graph program and your best legal peak from the heat. Confirm: “I did not hit anyone.” Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🏆</span>
+    <h2>Reward</h2>
+    <p>Everyone who completes a safe run gets a <strong>prize ticket</strong>. Bracket winners pick from the <strong>Mission Prize</strong> bin (while supplies last).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Heads Guess (party game) ========== -->
+<article class="card mode-party hw-microbit" id="mb-05">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-05</div>
+      <h1>Heads Guess!</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">👥</span>
+      PARTY<br>QUEST
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~30 min</span>
+    <span class="pill">👥 3+ · guesser + clue crew</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit</dd></div>
+      <div><dt>Grab</dt><dd>micro:bit, battery pack, headband or hands to hold it on the forehead (logo facing out).</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — <strong>Heads Guess!</strong> project (countdown, word list, tilt gestures, score).</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/projects/ (search <strong>Heads Guess</strong>, or use coach’s saved project)</dd></div>
+      <div><dt>Safety</dt><dd>Stay seated or stand still while guessing—no running. Hold the board securely; coach helps adjust headband.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>It’s club charades—on your forehead! Build the Heads Up–style game: a <strong>30-second</strong> round, secret words on the LED scroll, and tilts to tell your team what happened. Can they get you to guess before time runs out?</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Flash the game: <code>game.startCountdown(30000)</code>, a <code>wordList</code> array, <strong>logo up</strong> = show a new random word.</li>
+      <li>Play one full round with friends: <strong>tilt forward</strong> (screen down) = correct → add score; <strong>tilt back</strong> (screen up) = pass → lose a life.</li>
+      <li class="stretch">Add at least 5 club-themed words to your list (build names, sensor names, inside jokes).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Table group of 3+: one guesser, everyone else gives clues (no rhymes with the word, no spelling letters).</li>
+      <li>Quiet-ish zone so other tables aren’t drowned out by shouting clues.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Clue-givers never say the word on the micro:bit.</li>
+      <li>Guesser only tilts the board—no peeking at the LEDs.</li>
+      <li>Swap guesser each round so everyone codes <em>and</em> performs at least once.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Best score after one 30 s round wins the table—or play best-of-three guessers.</li>
+      <li>Tie: sudden-death 15 s round with a fresh word list.</li>
+      <li>Simulator practice OK before flashing, but Victory check needs a real forehead round.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Heads Guess complete.” Show final score (or lives left) after a live group round. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives → pick a piece of <strong>candy</strong> or take a victory <strong>high five</strong> from the coach (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Hot Potato (party game) ========== -->
+<article class="card mode-party hw-microbit" id="mb-06">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-06</div>
+      <h1>Hot Potato</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">👥</span>
+      PARTY<br>QUEST
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~25 min</span>
+    <span class="pill">👥 4+ · pass in a circle</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit</dd></div>
+      <div><dt>Grab</dt><dd>micro:bit, battery pack, tape; club <strong>potato</strong> (or soft ball / plush stand-in).</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — <strong>Hot Potato</strong> (random timer, countdown loop, game-over icon).</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/projects/ (search <strong>Hot potato</strong>, or use coach’s saved project)</dd></div>
+      <div><dt>Safety</dt><dd>Toss underhand gently—no throwing at faces. Pass; don’t whip. Coach stops the round if it gets wild.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Don’t get caught holding the spud! Tape the micro:bit to a potato, press <strong>A</strong> to start a <strong>secret random timer</strong> (5–15 seconds), and pass it around the circle. When time’s up, the skull icon appears—whoever’s holding the potato is out!</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Flash the game: <strong>A</strong> sets <code>timer = randint(5, 15)</code>, shows the chessboard icon, counts down each second in a <code>while timer &gt; 0</code> loop, then shows the <strong>skull</strong> when time is up.</li>
+      <li>Play one full club round (4+ players): pass the potato until the skull—last holder is out; reset and play again if time allows.</li>
+      <li class="stretch">Explain to a <strong>club mentor</strong> how the random timer and <code>while</code> loop work (see Reward for a bonus).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Circle of chairs or standing ring with space to pass hand-to-hand.</li>
+      <li>One “hot” potato per table; mentor or coach nearby for code questions.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Only the person starting the round presses <strong>A</strong>; then no more buttons until the skull.</li>
+      <li>No peeking at the LEDs to cheat the countdown.</li>
+      <li>Out players stay cheerful—cheer for the next round!</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Last player standing after several rounds wins the table—or play single elimination until one winner.</li>
+      <li>If the potato is dropped, pick it up fast and keep passing (coach may restart the round).</li>
+      <li>Swap who presses <strong>A</strong> each round so everyone learns the start sequence.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach or mentor: “Hot Potato complete.” Show the skull ending after a live pass-around. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives → <strong>candy</strong> or a <strong>high five</strong> (your choice).</p>
+    <p style="margin-top:8px;font-size:13px;font-weight:600;">Bonus: explain the code (random timer + countdown loop) to a <strong>club mentor</strong> → earn <strong>one more piece of candy</strong>.</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Kick strength data logger (V2 + datalogger extension) ========== -->
+<article class="card mode-flex hw-microbit" id="mb-07">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-07</div>
+      <h1>Kick Strength Logger</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">⚔</span>
+      SOLO OR<br>PARTY
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit V2</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~35 min</span>
+    <span class="pill">👤 solo · 👥 compare kicks</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit <strong>V2</strong> (data logging needs V2 flash memory)</dd></div>
+      <div><dt>Grab</dt><dd>V2 board, battery pack, USB cable; soft ball or pillow target optional; sock to tuck the board (like sports science gear).</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code. Follow the official guide (open in MakeCode from the project page, add the <strong>datalogger</strong> extension if prompted).</dd></div>
+      <div><dt>Reference</dt><dd><strong>Primary:</strong> microbit.org/projects/make-it-code-it/kick-strength-data-logger/ · <strong>Coach alternate:</strong> microbit.org/projects/make-it-code-it/movement-data-logger/ (walking/steps instead of kicks)</dd></div>
+      <div><dt>Safety</dt><dd>Kick a <strong>ball or soft target</strong> only—never people. Clear space; coach approves where you kick.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Train like a pro! Use a micro:bit <strong>V2 data logger</strong> project from micro:bit’s <strong>Make It Code It</strong> collection. Default: <strong>Kick strength data logger</strong>—log kicks or racket hits, then graph power in <strong>MY_DATA</strong>. Coach may assign <strong>Movement data logger</strong> instead (strap to your shoe, walk ten steps, study the graph). Solo science—or compare peaks with friends (safely).</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Complete the guide for <strong>Kick strength data logger</strong> (or <strong>Movement data logger</strong> if coach assigns it): flash, press <strong>A</strong> to start logging (tick on screen), collect a short session.</li>
+      <li>On a Chromebook, open the MICROBIT drive → <strong>MY_DATA</strong> → <strong>Visual preview</strong> and show a coach what happened (kick peaks in milli-g, or step bumps on the movement graph).</li>
+      <li class="stretch">Try the “improve it” idea from the guide page—or compare two sessions / two players with the same project.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Indoor kick lane or wall-mounted soft target; ball if your club allows.</li>
+      <li>Chromebook ready for USB and MY_DATA after logging (kicks or walk test).</li>
+      <li>Coach tip: if you see a cross (reset), delete the log (logo + A + B) and start again.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>V1 boards cannot run this quest—swap for a <strong>V2</strong>.</li>
+      <li>Kick quest: ball or soft target only—never people. Movement quest: clear walking lane, no running in crowds.</li>
+      <li>Disconnect battery when done collecting before plugging into USB.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Same setup, take turns: each player one logged session, compare highest peak on the graph (coach reads numbers).</li>
+      <li>Tie on peak? Best-of-three kicks with the same program.</li>
+      <li>Keep each person’s MY_DATA download separate (rename file if needed).</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Data logger complete.” Name which guide you used and show MY_DATA <strong>Visual preview</strong> with real data from your session. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives → <strong>candy</strong> or a <strong>high five</strong> from the coach (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Hot or Cold multi (2-player radio game) ========== -->
+<article class="card mode-party hw-microbit" id="mb-08">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-08</div>
+      <h1>Hot or Cold</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">👥</span>
+      PARTY<br>QUEST
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill"><span class="stars">★★☆</span> Medium</span>
+    <span class="pill">⏱ ~35 min</span>
+    <span class="pill">👥 2 · hider + seeker</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>2× BBC micro:bit (V2 recommended for signal strength range)</dd></div>
+      <div><dt>Grab</dt><dd>Two boards, two battery packs; USB for flashing <strong>beacon</strong> and <strong>seeker</strong> programs.</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — <strong>Hot or Cold</strong> multi-beacon activity: one flashed as hidden <strong>beacon</strong>, one as <strong>seeker</strong> (same radio group).</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/projects/ (search <strong>Hot or cold</strong> multi-beacon, or use coach’s saved project)</dd></div>
+      <div><dt>Safety</dt><dd>Seek on foot only inside the club zone; no running into people or hiding beacons where someone could trip.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Hide-and-seek with radios! The <strong>beacon</strong> micro:bit broadcasts in secret while the <strong>seeker</strong> watches the LEDs: small diamond = <strong>cold</strong>, diamond = <strong>warm</strong>, square = <strong>hot</strong>. Follow the signal strength to find the hidden board—then swap roles and play again.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Flash both roles from the multi tutorial: <strong>beacon</strong> (radio group 1, transmit serial number, low power) and <strong>seeker</strong> (read <code>SignalStrength</code>, show cold/warm/hot icons).</li>
+      <li>Play one full round: hider places the beacon in bounds; seeker finds it when the display shows <strong>hot</strong> (square) up close.</li>
+      <li class="stretch">Use the <strong>multi-beacon</strong> scoring (track serial numbers) or tune threshold numbers for your room after a signal-strength walk test.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Coach sets boundaries (one room / hall); beacon must stay hidden but not unreachable.</li>
+      <li>Everyone on <strong>radio group 1</strong>—no other club tables on the same group during this quest.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Hider must not move the beacon after the seeker starts.</li>
+      <li>Seeker may not ask for spoken hints—LED icons only (unless coach enables one hint).</li>
+      <li>Swap beacon and seeker roles so both people flash and play each part.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Two-player default; add a second seeker as a race once the pair finishes a cooperative round.</li>
+      <li>Fastest find (coach timed) wins a rematch choice: hider picks the next spot.</li>
+      <li>Multi-beacon mode: first seeker to score all hidden beacons in the zone wins the table.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Pair tells a coach: “Hot or Cold complete.” Show hot/cold icons working and one successful find. Both roles played. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives (both roles, one find) → <strong>candy</strong> or a <strong>high five</strong> each (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Voting machine (4-player radio) ========== -->
+<article class="card mode-party hw-microbit" id="mb-09">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-09</div>
+      <h1>Club Vote!</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">👥</span>
+      PARTY<br>QUEST
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill"><span class="stars">★★☆</span> Medium</span>
+    <span class="pill">⏱ ~30 min</span>
+    <span class="pill">👥 4 · 3 voters + dashboard</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>4× BBC micro:bit</dd></div>
+      <div><dt>Grab</dt><dd>Four boards with battery packs or USB; one is the <strong>dashboard</strong>, three are <strong>voters</strong>.</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — <strong>Voting machine</strong> voter code on three boards; <strong>radio dashboard</strong> example on the fourth (same radio group).</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/projects/ (search <strong>Voting machine</strong>, or use coach’s saved project)</dd></div>
+      <div><dt>Notes</dt><dd>Radio group <strong>4</strong>; A = NO (<code>0</code>), B = YES (<code>255</code>); serial numbers so each voter gets a LED pixel.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Democracy in LED form! Three club members cast secret-ish votes—<strong>A</strong> for NO, <strong>B</strong> for YES—while a fourth micro:bit <strong>dashboard</strong> lights up one pixel per voter. Run a silly club poll and watch the results appear in real time.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Flash the <strong>voter</strong> program on three micro:bits (<code>radio.setGroup(4)</code>, transmit serial number, A/B send 0 or 255 with X / ✓ icons).</li>
+      <li>Flash the <strong>radio dashboard</strong> on the fourth board; hold a vote on a coach-approved question until all three voters have pressed A or B.</li>
+      <li class="stretch">Run a second poll with a question your table writes; swap who holds the dashboard.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Table of four; dashboard in the center so everyone sees the LED grid.</li>
+      <li>Pick a fun question (example: “Extra recess for robots?”)—no mean or personal votes.</li>
+      <li>Use radio group 4 only for this table (change group if another table votes nearby).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>One vote per person per poll—press A or B once, then hands up.</li>
+      <li>No peeking at others’ screens before everyone votes (optional blind vote).</li>
+      <li>Dashboard keeper reads pixels aloud after the vote; celebrate the result, no arguing.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Exactly <strong>four players</strong>: rotate dashboard duty next round so everyone codes both kinds of program over time.</li>
+      <li>If a pixel blinks then turns off, that voter should press A or B again (radio timeout—see project guide).</li>
+      <li>Need a fifth board? Coach holds dashboard while four friends vote—still OK for club night.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Table tells a coach: “Club Vote complete.” Show one finished poll with three voter pixels lit on the dashboard. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Everyone who helped flash and complete a full vote → <strong>candy</strong> or a <strong>high five</strong> (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Python Editor Ideas challenge (advanced) ========== -->
+<article class="card mode-solo hw-microbit" id="mb-10">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-10</div>
+      <h1>Python Ideas Challenge</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill kind-pill">Python</span>
+    <span class="pill"><span class="stars">★★★★</span> Advanced</span>
+    <span class="pill">⏱ ~45–60 min</span>
+    <span class="pill">👤 1 coder</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit (V1 or V2—pick an idea that matches your board; V2 needed for microphone ideas like Clap lights)</dd></div>
+      <div><dt>Grab</dt><dd>micro:bit, USB cable, laptop; battery pack optional after you flash.</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit Python Editor</strong> (v3) — python.microbit.org/v/3</dd></div>
+      <div><dt>Reference</dt><dd>python.microbit.org/v/3/ideas — open the <strong>Ideas</strong> sidebar and choose any project (examples: Dice, Step counter, Clap lights).</dd></div>
+      <div><dt>Safety</dt><dd>Same as other micro:bit quests—no throwing boards; clear space if your idea uses movement or kicking.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Graduate from blocks to <strong>Python</strong>! In the v3 editor, browse <strong>Ideas</strong>—each one loads starter code <em>and</em> extra <strong>Challenges</strong> to push you further. Pick any idea that sounds fun, get the base program on your micro:bit, then knock out at least one challenge at the bottom of that idea’s page.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Open <strong>python.microbit.org/v/3</strong> → sidebar <strong>Ideas</strong> → open <strong>any</strong> idea and read how the starter project works.</li>
+      <li><strong>Send to micro:bit</strong> (USB) and show a coach the base idea working on the hardware.</li>
+      <li>Edit the Python yourself and complete <strong>at least one</strong> numbered <strong>Challenge</strong> listed under that idea (examples: reset steps with a button, roll two dice, clap-lights pattern—whatever your idea offers).</li>
+      <li class="stretch">Finish <strong>two or more</strong> challenges from the same idea, or complete a second idea’s base + one challenge.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Quiet coding spot with reliable USB; coach bookmark: python.microbit.org/v/3/ideas</li>
+      <li>Simulator in the editor is OK for planning, but victory check needs a flash to the real board.</li>
+      <li>Coach may assign “no duplicate ideas at this table” so everyone tries something different.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Type your own challenge solution—coaches may ask you to explain a line before signing off.</li>
+      <li>Starter code from the idea is fine; don’t paste a full solution from a friend.</li>
+      <li>Ask a mentor for Python syntax help; they won’t write the challenge for you.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Python Ideas complete.” Name your idea, which <strong>Challenge #</strong> you beat, and demo it on the micro:bit. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Base idea + one challenge done → <strong>candy</strong> or a <strong>high five</strong> (your choice). Complete the <strong>stretch</strong> → bonus <strong>Python star</strong> sticker (while supplies last).</p>
+  </section>
+</article>
+
+<!-- ========== micro:bit — Make It Code It wildcard (any project from collection) ========== -->
+<article class="card mode-flex hw-microbit" id="mb-11">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · MB-11</div>
+      <h1>Make It Code It Wildcard</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">⚔</span>
+      SOLO OR<br>PARTY
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">micro:bit</span>
+    <span class="pill"><span class="stars">★★☆</span> You pick</span>
+    <span class="pill">⏱ ~30–45 min</span>
+    <span class="pill">👤 1+ · demo to coach</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>BBC micro:bit — <strong>V2</strong> if your chosen project needs logging, sound, or touch logo (read the guide first)</dd></div>
+      <div><dt>Grab</dt><dd>Board, USB cable, battery pack if the project needs unplugged testing; any extra parts the guide lists (tape, cardboard, etc.).</dd></div>
+      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — open a project from the collection and follow its <strong>Make it</strong> / <strong>Code it</strong> steps.</dd></div>
+      <div><dt>Reference</dt><dd>microbit.org/projects/make-it-code-it/ — pick <strong>any</strong> project you have not already passed off on another quest card (ask coach if unsure).</dd></div>
+      <div><dt>Safety</dt><dd>Follow the guide’s safety notes; coach must approve projects with throwing, kicking, or wires before you start.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Choose your own adventure! Browse the <strong>Make It Code It</strong> library—filters, games, data loggers, wearables, and more. Pick something that sounds fun, build it for real, then <strong>demo it live</strong> for a coach. Already did Kick Strength (MB-07) or Max–Min (MB-01)? Pick a different title tonight.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Open microbit.org/projects/make-it-code-it/ and choose a project (coach can veto if it needs gear the club does not have).</li>
+      <li>Code and <strong>flash</strong> it; complete the guide’s main “make it work” goal—not just the simulator.</li>
+      <li><strong>Demonstrate</strong> to a coach: run it on the micro:bit and explain in one sentence what your code does.</li>
+      <li class="stretch">Do one <strong>Improve it</strong> idea from the bottom of the project page, or teach a friend the same project.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Chromebooks at microbit.org/code; bookmark the collection on the coach board.</li>
+      <li>Clear table space for crafts / wires if your project needs them.</li>
+      <li>Solo or small group OK—each person who wants credit demos their own flash.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>No duplicate credit for the same official project you already finished on another club card this season (wildcard means <em>new</em> pick).</li>
+      <li>Code from the official guide; coaches may ask you to point at the part you changed for “Improve it.”</li>
+      <li>Stuck 15 minutes? Switch to an easier project or ask for a hint—don’t hoard boards others are waiting for.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Party rules</h2>
+    <ul>
+      <li>Table picks <strong>different</strong> projects when possible—mini showcase at the end (30 s each).</li>
+      <li>“Same project, different code” counts only if coach agrees the improvement is real.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Make It Code It wildcard.” Name the project URL slug (example: nightlight) and show it working on hardware. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Live demo + one-sentence explanation → <strong>candy</strong> or a <strong>high five</strong> (your choice). <strong>Improve it</strong> stretch → bonus sticker when available.</p>
+  </section>
+</article>
+
+<!-- ========== Programming exercise — Rocket Launch (Raspberry Pi Code Editor) ========== -->
+<article class="card mode-exercise hw-chromebook" id="prog-01">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · PROG-01</div>
+      <h1>Rocket Launch</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">💻</span>
+      PROGRAMMING<br>EXERCISE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">Chromebook</span>
+    <span class="pill kind-pill">Programming exercise</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~45 min</span>
+    <span class="pill">👤 1 coder</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>School Chromebook (no robot or micro:bit required)</dd></div>
+      <div><dt>Grab</dt><dd>Chromebook, charger, mouse optional; use club login if your school requires it.</dd></div>
+      <div><dt>Software</dt><dd>On your Chromebook → Raspberry Pi <strong>Code Editor</strong> (project opens with guide + code in one window).</dd></div>
+      <div><dt>Reference</dt><dd>projects.raspberrypi.org/en/projects/editor-rocket-launch/editor</dd></div>
+      <div><dt>Notes</dt><dd>Introduction to Python pathway · project 3 of 6 · Python-style <code>draw()</code> animation.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Mission control needs a launch video! In the Code Editor, build a space scene and animate a rocket lifting off from a planet—frame by frame—until it blasts out of view.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Open the project in the editor and complete the guide through a <strong>black space background</strong>, a <strong>planet image</strong>, and the <strong>rocket</strong> on screen.</li>
+      <li>Make the rocket <strong>blast off</strong>: each frame, move its y-position up (for example subtract 1 from <code>rocket_position</code>) so the animation runs when you press Run.</li>
+      <li class="stretch">Add <strong>exhaust smoke</strong> (grey circles, random sizes, or a loop)—or swap in a different planet from the image gallery.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Seats with reliable Wi‑Fi; coach bookmark or short link to the editor project on the board.</li>
+      <li>Headphones optional; keep screen brightness up so coaches can see your canvas from the aisle.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Follow the step guide first; then customize colors, planet, or speed.</li>
+      <li>Ask a coach before opening non-club sites; stay on the Raspberry Pi editor tab.</li>
+      <li>Save progress in the editor (or screenshot your final frame) if your session ends early.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Rocket Launch complete.” Run the program and show the rocket moving upward off the planet. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🏆</span>
+    <h2>Reward</h2>
+    <p>Complete both must-do objectives for a <strong>Mission Prize</strong> from the coach. Finish the <strong>stretch</strong> (smoke or custom planet) for a <strong>bonus sticker</strong> (while supplies last).</p>
+  </section>
+</article>
+
+<!-- ========== Programming exercise — Escape the maze / RPG (Raspberry Pi Code Editor) ========== -->
+<article class="card mode-exercise hw-chromebook" id="prog-02">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · PROG-02</div>
+      <h1>Escape the Maze</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">💻</span>
+      PROGRAMMING<br>EXERCISE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">Chromebook</span>
+    <span class="pill kind-pill">Programming exercise</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~50 min</span>
+    <span class="pill">👤 1 coder</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>School Chromebook only</dd></div>
+      <div><dt>Grab</dt><dd>Chromebook, charger; keyboard for typing game commands in the Text output.</dd></div>
+      <div><dt>Software</dt><dd>Raspberry Pi <strong>Code Editor</strong> — <strong>Escape the maze</strong> (text RPG; guide + code together).</dd></div>
+      <div><dt>Reference</dt><dd>projects.raspberrypi.org/en/projects/editor-rpg/landing (open in editor from the project page)</dd></div>
+      <div><dt>Notes</dt><dd>Python text game — edit <code>main.py</code> (rooms) and <code>game.py</code> (win rules). Commands like <code>go east</code> and <code>get key</code> go in the <strong>Text output</strong>, not in your code.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Trapped in a spooky house! Code a text adventure: link rooms with dictionaries, hide a key and potion, guard the kitchen with a monster, and escape to the garden—without getting caught.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>Follow the guide in <code>main.py</code>: add rooms (dining room, garden), link directions, and place items—including a <strong>monster</strong> in the kitchen.</li>
+      <li>Update <code>game.py</code> so the player <strong>wins</strong> by reaching the garden with both the <strong>key</strong> and <strong>potion</strong> in inventory (avoid the monster on the way).</li>
+      <li class="stretch">Add one extra room or item of your own, or beat the game without entering the kitchen.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Wi‑Fi + link on the board; coaches help if Run/Stop gets stuck (“Execution interrupted” is OK—click Stop, then Run).</li>
+      <li>Optional: paper sketch of your house map while you link rooms.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>Type moves at the <code>&gt;</code> prompt in Text output after Run—commands such as <code>go south</code>, <code>get key</code>.</li>
+      <li>Stay on the Raspberry Pi editor; ask before visiting other sites.</li>
+      <li>Debug commas and curly brackets in room dictionaries—classic Python typos!</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Tell a coach: “Escape the Maze complete.” Show a win message in Text output <em>or</em> walk them through your map and inventory rules in <code>game.py</code>. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🍬</span>
+    <h2>Reward</h2>
+    <p>Finish both must-do objectives → <strong>candy</strong> or a <strong>high five</strong> from the coach (your choice).</p>
+  </section>
+</article>
+
+<!-- ========== EXAMPLE: Toybox 3 (sample — replace; edit app names to match your setup) ========== -->
+<article class="card mode-solo hw-toybox" id="tb-01">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · TB-01</div>
+      <h1>Print Shop Apprentice</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">🎮</span>
+      SOLO<br>ADVENTURE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">Toybox 3</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~45 min</span>
+    <span class="pill">👤 1 builder + coach</span>
+  </div>
+
+  <section class="hardware">
+    <h2>Hardware</h2>
+    <dl>
+      <div><dt>Platform</dt><dd>Toybox 3D printer</dd></div>
+      <div><dt>Grab</dt><dd>Printer powered on, filament loaded (coach confirms), build plate clean, tablet with Toybox app signed in.</dd></div>
+      <div><dt>Software</dt><dd>Toybox app — pick an approved club model from the catalog (coach maintains a short “club shelf” list).</dd></div>
+      <div><dt>Safety</dt><dd><strong>Hot nozzle and plate</strong> — kids watch; only coaches remove prints or adjust filament. Hair tied back; no reaching into the printer while it moves.</dd></div>
+    </dl>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>The club print shop is open! Choose a design from the approved list, start a print with coach help, and inspect your part once it cools.</p>
+  </section>
+
+  <section>
+    <h2>Objectives</h2>
+    <ul class="objectives">
+      <li>With a coach, queue a club-approved model and confirm the preview looks correct on the bed.</li>
+      <li>Watch the first layer with a coach—call out if plastic isn’t sticking (coach fixes).</li>
+      <li class="stretch">Name one thing you’d change next time (size, color, or a different catalog item).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Field setup</h2>
+    <ul>
+      <li>Printer on a stable table; “cooling zone” tray for finished parts.</li>
+      <li>Posted list of 3–5 catalog items kids may pick (keeps print times predictable).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul>
+      <li>One active print per apprentice unless coach says otherwise; multi-session OK (Victory check when part is done).</li>
+      <li>Only club filament; no custom downloads unless coach approves.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>When your part is cool, tell a coach: “Print Shop complete,” show the finished print and which catalog item you chose. Coach initials: ______</p>
+  </section>
+
+  <section class="reward">
+    <span class="prize-icon" aria-hidden="true">🏆</span>
+    <h2>Reward</h2>
+    <p>Finished print passes coach inspection → <strong>keep your print</strong> plus a <strong>prize ticket</strong> (while supplies last).</p>
+  </section>
+</article>
+
+</body>
+</html>
