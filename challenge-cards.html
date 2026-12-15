@@ -336,7 +336,8 @@
       color: var(--muted);
       text-align: center;
       max-width: 7.5in;
-      margin: 0 auto 16px;
+      margin: 0 auto 28px;
+      line-height: 1.45;
     }
 
     .card-index {
@@ -385,7 +386,14 @@
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 10px;
+      gap: 8px 10px;
+      align-items: center;
+    }
+
+    .card-index li {
+      display: inline-flex;
+      margin: 0;
+      padding: 0;
     }
 
     .card-index a {
@@ -398,6 +406,7 @@
       color: var(--ink);
       background: var(--panel);
       border: 2px solid #c5cdd8;
+      line-height: 1.25;
     }
 
     .card-index a:hover {
@@ -442,6 +451,11 @@
 
     .card-index a.index-sample {
       opacity: 0.85;
+    }
+
+    .card-index a.index-external {
+      border-color: #7eb8dd;
+      background: #e8f4fc;
     }
 
     .card-index .back-top {
@@ -585,7 +599,7 @@
 
 <nav class="card-index" id="index" aria-label="Challenge card index">
   <h2>Robot club challenge cards</h2>
-  <p class="print-note">Click a quest to jump to that card. Print: <strong>100% scale</strong>, <strong>Portrait</strong>, margins <strong>Default</strong> or <strong>Minimum</strong> (one card per page). Use Print preview on <code>#ev3-01</code> before laminating. EV3: <a href="https://brickcode.org/">brickcode.org</a> · micro:bit: <a href="https://microbit.org/code">microbit.org/code</a></p>
+  <p class="print-note">Click a quest to jump to that card. Print: <strong>100% scale</strong>, <strong>Portrait</strong>, margins <strong>Default</strong> or <strong>Minimum</strong> (one card per page). Use Print preview on <code>#ev3-01</code> before laminating. EV3: <a href="https://brickcode.org/">brickcode.org</a> · micro:bit: <a href="https://microbit.org/code">microbit.org/code</a> · <strong>Index updated 2025-12-15</strong> (includes PROG-03 + Petoi link).</p>
 
   <section>
     <h3>EV3</h3>
@@ -609,7 +623,7 @@
   <section>
     <h3>micro:bit</h3>
     <ul>
-      <li><a href="#mb-0b">MB-0B Name Badge (starter)</a></li>
+      <li><a href="#mb-0b">Name Badge · MB-0B (starter)</a></li>
       <li><a href="#mb-00">MB-00 Step Counter (starter)</a></li>
       <li><a href="#mb-01">MB-01 Max–Min Thermometer</a></li>
       <li><a href="#mb-02">MB-02 Egg &amp; Spoon Race</a></li>
@@ -629,8 +643,8 @@
     <ul>
       <li><a href="#prog-01">PROG-01 Rocket Launch</a></li>
       <li><a href="#prog-02">PROG-02 Escape the Maze</a></li>
-      <li><a href="#prog-03">PROG-03 Bittle X Simulator</a> (control mode; optional <strong>advanced C++</strong>)</li>
-      <li><a href="https://www.petoi.com/pages/bittle-x-robot-dog-simulator" rel="noopener">Petoi simulator</a> (external site)</li>
+      <li><a href="#prog-03">PROG-03 Bittle X Simulator</a></li>
+      <li><a href="https://www.petoi.com/pages/bittle-x-robot-dog-simulator" class="index-external" rel="noopener noreferrer" target="_blank">Petoi Bittle X simulator</a></li>
     </ul>
   </section>
   <section>
