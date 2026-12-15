@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patron Saint of Robotics? — St. Macrina the Younger</title>
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --muted: #4a5568;
+      --purple: #6a1b9a;
+      --purple-light: #e1bee7;
+      --blue: #0277bd;
+      --blue-light: #b3e5fc;
+      --gold: #f9a825;
+      --gold-light: #fff8e1;
+      --green: #2e7d32;
+      --green-light: #c8e6c9;
+      --coral: #e53935;
+      --paper: #fffef9;
+      --border: #2a2a40;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 32px;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #e3f2fd 0%, #f3e5f5 45%, #fff8e1 100%);
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .sheet {
+      max-width: 7.5in;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .top {
+      background: linear-gradient(120deg, var(--purple) 0%, var(--blue) 55%, #00897b 100%);
+      color: #fff;
+      padding: 22px 24px 20px;
+      text-align: center;
+    }
+
+    .top .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      margin: 0 0 8px;
+    }
+
+    .top h1 {
+      margin: 0 0 6px;
+      font-size: clamp(26px, 5vw, 34px);
+      line-height: 1.15;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    .top .sub {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      padding: 14px 18px;
+      background: var(--gold-light);
+      border-bottom: 2px dashed var(--gold);
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #fff;
+    }
+
+    .badge.feast { background: var(--purple-light); }
+    .badge.when { background: var(--blue-light); }
+    .badge.where { background: var(--green-light); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 18px 20px 12px;
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple);
+    }
+
+    .card p,
+    .card ul {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .card ul {
+      padding-left: 1.15em;
+    }
+
+  .card li + li { margin-top: 4px; }
+
+    .card.who {
+      grid-column: 1 / -1;
+      background: linear-gradient(90deg, #e8eaf6, #e3f2fd);
+    }
+
+    .card.robots {
+      background: #e0f7fa;
+    }
+
+    .card.church {
+      background: #fce4ec;
+    }
+
+    .card.family {
+      background: #f1f8e9;
+    }
+
+    .card.club {
+      background: #fff3e0;
+    }
+
+    .honest {
+      margin: 0 20px 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      background: #fff;
+      border: 2px solid var(--coral);
+      border-radius: 10px;
+      color: var(--muted);
+    }
+
+    .honest strong { color: var(--coral); }
+
+    .pray {
+      margin: 0 20px 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--green);
+      background: var(--green-light);
+    }
+
+    .pray h2 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .pray p {
+      margin: 0;
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 0 20px 16px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .screen-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 7.5in;
+      margin: 0 auto 12px;
+    }
+
+    .screen-hint a { color: var(--blue); }
+
+    @media print {
+      @page { size: letter portrait; margin: 0.3in; }
+
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .sheet {
+        box-shadow: none;
+        border-width: 2px;
+        max-width: none;
+        page-break-inside: avoid;
+      }
+
+      .top { padding: 14px 16px; }
+      .top h1 { font-size: 26px; }
+      .badges { padding: 8px 12px; }
+      .grid { padding: 10px 14px 8px; gap: 8px; }
+      .card { padding: 8px 10px; }
+      .card p, .card ul { font-size: 11px; line-height: 1.3; }
+      .honest { margin: 0 14px 8px; padding: 8px 10px; font-size: 10.5px; }
+      .pray { margin: 0 14px 10px; padding: 10px 12px; }
+      .pray p { font-size: 11px; }
+      .footer { padding-bottom: 0; font-size: 10px; }
+
+      .screen-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="screen-hint">Print: <strong>100%</strong>, Portrait · <a href="challenge-cards.html">← Back to challenge cards</a></p>
+
+  <article class="sheet">
+    <header class="top">
+      <p class="eyebrow">Holy Family Robotics · Fun faith fact</p>
+      <h1>St. Macrina the Younger</h1>
+      <p class="sub">The saint many Catholic robot builders ask to pray for them 🤖✨</p>
+    </header>
+
+    <div class="badges">
+      <span class="badge feast">Feast day · July 19</span>
+      <span class="badge when">Lived · about 330–379 AD</span>
+      <span class="badge where">Home · Turkey (ancient Cappadocia)</span>
+    </div>
+
+    <section class="card who">
+      <h2>Who was she?</h2>
+      <p>Macrina was a brilliant older sister in a famous holy family. Her brothers include <strong>St. Basil the Great</strong> and <strong>St. Gregory of Nyssa</strong>—big names in Church history. She chose to devote her life to prayer, learning Scripture, and helping others. She turned her family’s estate into one of the <strong>first communities of consecrated women</strong> (like an early monastery for sisters).</p>
+    </section>
+
+    <div class="grid">
+      <section class="card robots">
+        <h2>Why robots?</h2>
+        <ul>
+          <li>On her deathbed she talked with Gregory about <strong>automatic machines</strong> (ancient “robots” called <em>automata</em>).</li>
+          <li>He wrote their chat in a book called <em>On the Soul and the Resurrection</em>—Macrina is the teacher in the dialogue.</li>
+          <li>Many roboticists today nickname her patron of <strong>robots &amp; robot makers</strong> because she thought deeply about clever machines and doing good.</li>
+        </ul>
+      </section>
+
+      <section class="card church">
+        <h2>What the Church officially says</h2>
+        <ul>
+          <li>Her recognized patronage is for <strong>nuns</strong> and women in consecrated life—not a Vatican-listed “patron of robotics.”</li>
+          <li>She’s a <strong>saint</strong> (honored in heaven), feast <strong>July 19</strong>.</li>
+          <li>Clubs can still ask for her prayers for <strong>safe, ethical, helpful</strong> robot projects—just know it’s a fun tradition, not an official rulebook title.</li>
+        </ul>
+      </section>
+
+      <section class="card family">
+        <h2>Quick timeline</h2>
+        <ul>
+          <li><strong>~330</strong> — Born in Cappadocia (today’s Turkey).</li>
+          <li>Young adult — Helped raise siblings after her father died; studied ethics &amp; Scripture.</li>
+          <li><strong>379</strong> — Died surrounded by prayer; Gregory recorded their last conversation.</li>
+        </ul>
+      </section>
+
+      <section class="card club">
+        <h2>Robot club connection</h2>
+        <ul>
+          <li>Build bots that <strong>help people</strong>—teachers, teammates, little kids learning to code.</li>
+          <li>Tell the truth when a sensor fails (no cheating on “victory checks”!).</li>
+          <li>Thank God for brains, motors, and teammates—even auto doors count as robots!</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="honest"><strong>Heads up:</strong> There is no official Vatican “patron saint of LEGO EV3.” St. Macrina is a real saint with a real story; the robotics link is how many Catholic engineers and schools remember her today.</p>
+
+    <section class="pray">
+      <h2>Short prayer (club style)</h2>
+      <p>St. Macrina, you loved learning and doing what was right. Help us build and program robots with patience, honesty, and care for everyone around us. Amen.</p>
+    </section>
+
+    <p class="footer">Learn more: Gregory of Nyssa’s <em>Life of Macrina</em> · <a href="challenge-cards.html">Challenge cards</a><br>Holy Family Robotics — print and share one page, portrait.</p>
+  </article>
+</body>
+</html>
