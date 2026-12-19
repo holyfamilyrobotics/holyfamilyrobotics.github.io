@@ -587,7 +587,10 @@
         line-height: 1.32;
       }
 
-      /* Same compact layout for every quest card (solo, party, flex, exercise). */
+      /* The three extra party rules make this card taller than the other quests. */
+      #course-01 { gap: 0.04in; }
+      #course-01 section { padding-block: 4px; }
+      #course-01 section li + li { margin-top: 1px; }
     }
   </style>
 </head>
@@ -606,6 +609,7 @@
       <li><a href="#ev3-04">EV3-04 Into Orbit Mission</a></li>
       <li><a href="#ev3-05">EV3-05 Robot Dance Duo</a></li>
       <li><a href="#ev3-06">EV3-06 Pybricks Python Gauntlet (advanced)</a></li>
+      <li><a href="#ev3-07">EV3-07 Ping-Pong Roundup</a></li>
       <li><a href="#course-01">COURSE-01 Maze &amp; Obstacle (EV3 or RVR)</a></li>
     </ul>
   </section>
@@ -1372,6 +1376,68 @@
     <span class="prize-icon" aria-hidden="true">🏆</span>
     <h2>Reward</h2>
     <p>Pass the coach’s challenge → <strong>double candy</strong>, a <strong>Python boss</strong> sticker (while supplies last), and your name on the club gauntlet board.</p>
+  </section>
+</article>
+
+<!-- ========== EV3 — Ping-Pong Roundup ========== -->
+<article class="card mode-party hw-ev3" id="ev3-07">
+  <header class="card-header">
+    <div>
+      <div class="quest-code">QUEST · EV3-07</div>
+      <h1>Ping-Pong Roundup</h1>
+    </div>
+    <div class="mode-badge">
+      <span class="mode-icon" aria-hidden="true">⚔</span>
+      PARTY<br>CHALLENGE
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span class="pill hw-pill">EV3</span>
+    <span class="pill"><span class="stars">★★☆</span> Intermediate</span>
+    <span class="pill">⏱ ~45 min · 60-second heats</span>
+    <span class="pill">👥 2 teams · 1 robot each</span>
+  </div>
+
+  <section class="hardware">
+    <h2>What you need</h2>
+    <p>Two EV3 Driving Bases, LEGO pieces for a scoop or claw, a floor mat, 12 ping-pong balls, masking tape, two shallow trays, and a timer. Use <strong>BrickCode</strong> to program your robot.</p>
+  </section>
+
+  <section class="briefing">
+    <h2>Mission briefing</h2>
+    <p>Scoop ping-pong balls from the middle of the mat and send them into your team’s tray just off the board. <strong>Most balls collected across two heats wins.</strong></p>
+  </section>
+
+  <section>
+    <h2>Set up the mat</h2>
+    <ul>
+      <li>Tape a circle in the center and cluster all 12 balls inside it.</li>
+      <li>Mark two start boxes on opposite edges, the same distance from the circle. Put a team tray just off each edge next to its start box, with the opening facing the mat.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Build and test</h2>
+    <ul class="objectives">
+      <li>Build a low scoop, funnel, or motorized claw. Try moving <strong>one ball</strong> from the circle into your tray.</li>
+      <li>Program a route that can collect, unload, and return for another ball. Test at low speed so the balls stay within reach.</li>
+      <li class="stretch">Tune the scoop to bring back two balls on one trip.</li>
+    </ul>
+  </section>
+
+  <section class="party-box">
+    <h2>Play and score</h2>
+    <ul>
+      <li>Start both robots on the coach’s signal. Let the programs run hands-off and keep the robots on the mat. The coach stops play if robots get tangled.</li>
+      <li>At <strong>60 seconds</strong>, stop both robots. Score <strong>1 point per ball in your tray</strong>. Balls loose on the floor, on the mat, or held by a robot score zero.</li>
+      <li>Reset the balls and swap sides for a second heat. Add both scores. Tied? Play 30-second tiebreakers with six balls until one team wins.</li>
+    </ul>
+  </section>
+
+  <section class="victory">
+    <h2>Victory check</h2>
+    <p>Show the coach one legal collection and record your scores. Heat 1: ______ &nbsp; Heat 2: ______ &nbsp; Total: ______</p>
   </section>
 </article>
 
