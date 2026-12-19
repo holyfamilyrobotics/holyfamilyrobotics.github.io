@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSCAD Challenges | Holy Family Robotics</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #edf1f5;
+      color: #172834;
+      font: 1rem/1.45 system-ui, sans-serif;
+    }
+    main {
+      max-width: 53rem;
+      margin: 1.5rem auto;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      border-radius: 12px;
+      background: #fff;
+    }
+    nav {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    a, summary { color: #005b85; }
+    button {
+      font: inherit;
+      font-weight: 650;
+      color: #174456;
+      background: #fff;
+      border: 1px solid #7496a6;
+      border-radius: 5px;
+      padding: .3rem .75rem;
+      cursor: pointer;
+    }
+    header { border-bottom: 3px solid #23749b; padding-bottom: .8rem; }
+    header p, .challenge p { margin: .2rem 0 0; }
+    .club { font-weight: 650; color: #354f5d; }
+    h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.12; margin: .22em 0; }
+    h2 { font-size: 1.15rem; line-height: 1.2; margin: 0; }
+    .start {
+      margin: 1rem 0 .45rem;
+      padding: .75rem 1rem;
+      background: #edf6fb;
+      border-left: 3px solid #23749b;
+    }
+    .start p { margin: .25rem 0; }
+    ol { list-style: none; margin: 0; padding: 0; counter-reset: challenge; }
+    li {
+      counter-increment: challenge;
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: .75rem;
+      padding: .85rem 0;
+      border-bottom: 1px solid #cbd6dc;
+      break-inside: avoid;
+    }
+    li::before {
+      content: counter(challenge);
+      width: 1.85rem;
+      height: 1.85rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid #7496a6;
+      border-radius: 50%;
+      font-weight: 700;
+    }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .94em; }
+    details { margin-top: .4rem; }
+    summary { cursor: pointer; font-weight: 650; }
+    details button { margin-top: .55rem; }
+    .copy-status { font-size: .9em; }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #f4f6f8;
+      margin: .5rem 0 0;
+      padding: .8rem;
+      border-radius: 5px;
+    }
+    footer { font-size: .9em; color: #354f5d; margin-top: .9rem; }
+    .print-only { display: none; }
+    @media (max-width: 38rem) {
+      main { margin: 0; border-radius: 0; }
+    }
+    @page { size: letter portrait; margin: .55in .6in; }
+    @media print {
+      body { font-size: 12pt; color: #151515; background: white; }
+      main { max-width: none; padding: 0; margin: 0; }
+      .screen-only { display: none !important; }
+      .print-only { display: block; }
+      h1 { font-size: 31pt; }
+      h2 { font-size: 14pt; }
+      header { border-color: #333; }
+      .start { background: none; border-color: #555; }
+      li { padding: .86rem 0; border-color: #bbb; }
+      li::before { border-color: #666; }
+      footer { margin-top: 1rem; }
+      a, footer, .club { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="screen-only" aria-label="Challenge navigation">
+      <a href="challenge-cards.html">← Challenge card index</a>
+      <button type="button" onclick="window.print()">Print one-page handout</button>
+    </nav>
+    <header>
+      <p class="club">Holy Family Robotics</p>
+      <h1>OpenSCAD Challenges</h1>
+      <p>Pick a challenge, change the code, and see what happens in 3D.</p>
+    </header>
+
+    <section class="start" aria-label="Getting started">
+      <p><strong>Start here</strong> · <a href="https://openscad.ochafik.com/" target="_blank" rel="noopener">openscad.ochafik.com</a></p>
+      <p class="print-only">Find the numbered examples at <a href="https://holyfamilyrobotics.github.io/openscad-challenges.html">holyfamilyrobotics.github.io/openscad-challenges.html</a>.</p>
+      <p>Open the matching example and copy its code. Replace the code in the editor, click <strong>Preview</strong>, then make the challenge change.</p>
+    </section>
+
+    <ol role="list">
+      <li>
+        <div class="challenge">
+          <h2>Stretch a shape</h2>
+          <p>Find the blue shape. Change the 2 in <code>scale([1,2,1])</code> to 3. Which way did it grow?</p>
+          <details class="screen-only">
+            <summary>Example 1 · Shapes</summary>
+            <button type="button" class="copy">Copy code</button>
+            <span role="status" class="copy-status"></span>
+            <pre><code>//!OpenSCAD
+// Lesson1-Shapes.scad by Alex Bruski on 11/21/2026.
+
+$fn=36; FN=36;  // Facet Number for curve resolution.
+cube([1,1,1],center=false);
+translate([-0.5,0.5,0])cylinder(h=1,r=0.5,center=false,$fn=3);
+color(&quot;red&quot;)translate([1.5,0,0.5])sphere(0.5,$fn=72);
+color(&quot;green&quot;){
+    translate([0.125,-0.875,0.125])minkowski()
+    {
+        cube([0.75,0.75,0.75],center=false);
+        sphere(r=0.125);
+    }
+    translate([-0.5,-0.5,0.0625])minkowski()
+    {
+        cylinder(h=0.875,r=0.4375,center=false);
+        sphere(r=0.0625,$fn=72);
+    }
+}
+color(&quot;blue&quot;)
+    translate([-1.5,0,0.5])scale([1,2,1])sphere(0.5);</code></pre>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div class="challenge">
+          <h2>Drill a hole</h2>
+          <p>Change the cylinder’s <code>r=0.25</code> to <code>r=0.35</code>. Can you make the hole wider without changing the cube?</p>
+          <details class="screen-only">
+            <summary>Example 2 · Difference</summary>
+            <button type="button" class="copy">Copy code</button>
+            <span role="status" class="copy-status"></span>
+            <pre><code>//!OpenSCAD
+// Lesson2-Difference.scad by Alex Bruski on 12/2/2026.
+
+$fn=36; FN=36;  // Facet Number for curve resolution.
+difference()
+{
+    cube([1,1,1],center=false);
+    translate([0.5,0.5,-0.5])cylinder(h=2,r=0.25,center=false,$fn=360);
+}</code></pre>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div class="challenge">
+          <h2>Line up six cubes</h2>
+          <p>Add <code>9</code> to the end of the loop’s list. Preview and count the cubes.</p>
+          <details class="screen-only">
+            <summary>Example 3 · For loop</summary>
+            <button type="button" class="copy">Copy code</button>
+            <span role="status" class="copy-status"></span>
+            <pre><code>//!OpenSCAD
+// Lesson3-ForLoop.scad by Alex Bruski on 12/2/2026.
+$fn=36; FN=36;  // Facet Number for curve resolution.
+
+for(X=[-2,0,2,4,7])
+{
+    translate([X,0,0])cube([1,1,1],center=false);
+}
+
+/*
+for(X=[-2,0,2,4,7],Y=[-2:2:6],Z=[-1,1])
+{
+    translate([X,Y,Z])cube([1,1,1],center=false);
+}
+*/
+
+/*
+for(X=[0,1,2,3,4],Y=[0:1:4],Z=[0,1,2,3,4])
+{
+    translate([X,Y,Z])color([X/4,Y/4,Z/4,1])sphere(0.25);
+}
+*/</code></pre>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div class="challenge">
+          <h2>Keep the overlap</h2>
+          <p>Change the cylinder’s <code>r=0.375</code> to <code>r=0.2</code>. How does the part shared by all three shapes change?</p>
+          <details class="screen-only">
+            <summary>Example 4 · Intersection</summary>
+            <button type="button" class="copy">Copy code</button>
+            <span role="status" class="copy-status"></span>
+            <pre><code>//!OpenSCAD
+// Lesson4-Intersection.scad by Alex Bruski on 12/2/2026.
+$fn=36; FN=36;  // Facet Number for curve resolution.
+color([1,0,1,1])intersection()
+{
+    cube([1,1,1],center=false);
+    translate([0.5,0.5,0])sphere(0.5);
+    translate([0.5,0.5,-0.5])cylinder(h=2,r=0.375,center=false,$fn=72);
+}
+//%color([0,0,1,0.15])cube([1,1,1],center=false);
+// color([1,0,0,0.4])translate([0.5,0.5,0])sphere(0.5);
+// color([0,1,0,0.4])translate([0.5,0.5,-0.5])cylinder(h=2,r=0.375,center=false,$fn=72);
+
+/* ,Y=[0:2:4],Z=[-2,0,2] [X,Y,Z]
+   color([(X+2)/9,Y/4,(Z+2)/4,1])
+   color([Red,Green,Blue,Alpha]) // (all values are between 0 and 1.)
+*/</code></pre>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div class="challenge">
+          <h2>Make a ring of dots</h2>
+          <p>Change <code>[0:25:335]</code> to <code>[0:45:315]</code>. Can you count eight evenly spaced dots?</p>
+          <details class="screen-only">
+            <summary>Example 5 · Rotation</summary>
+            <button type="button" class="copy">Copy code</button>
+            <span role="status" class="copy-status"></span>
+            <pre><code>//!OpenSCAD
+// Lesson5-Rotation.scad by Alex Bruski on 12/2/2026.
+$fn=36; FN=36;  // Facet Number for curve resolution.
+
+rotate([0,0,45])cube([1,1,1],center=true);
+for(Z=[0:25:335])
+{
+    rotate([0,0,Z])translate([1,0,0])sphere(0.1);
+}</code></pre>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div class="challenge">
+          <h2>Make a thinner plate</h2>
+          <p>Change the last number in <code>scale([1,1,0.5])</code> to <code>0.25</code>. Which dimension shrank?</p>
+          <details class="screen-only">
+            <summary>Example 6 · Scale</summary>
+            <button type="button" class="copy">Copy code</button>
+            <span role="status" class="copy-status"></span>
+            <pre><code>//!OpenSCAD
+// Lesson6-Scale.scad by Alex Bruski on 12/2/2026.
+
+$fn=36; FN=36;  // Facet Number for curve resolution.
+scale([1,1,0.5])cube([1,1,1],center=true);
+for(Z=[0:30:330])
+{
+    rotate([0,0,Z])translate([1,0,0])scale([(Z+50)/200,1,1])sphere(0.1);
+}</code></pre>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div class="challenge">
+          <h2>Make a name sign</h2>
+          <p>Replace <code>This is TEXT</code> with your first name. Try changing the height in <code>linear_extrude()</code> to make the letters thicker.</p>
+          <details class="screen-only">
+            <summary>Example 7 · Text</summary>
+            <button type="button" class="copy">Copy code</button>
+            <span role="status" class="copy-status"></span>
+            <pre><code>//!OpenSCAD
+// Lesson7-Text.scad by Alex Bruski on 12/2/2026.
+$fn=36; FN=36;  // Facet Number for curve resolution.
+
+rotate([90,0,0])linear_extrude(height=0.1){text(&quot;This is TEXT&quot;,size=0.5);}
+
+/*
+for(Data=[[&quot;E&quot;,-45],[&quot;N&quot;,45],[&quot;W&quot;,135],[&quot;S&quot;,225]])
+{
+    echo(Data);
+    rotate([0,0,Data[1]])linear_extrude(height=0.001){text(Data[0],size=10);}
+}
+*/</code></pre>
+          </details>
+        </div>
+      </li>
+    </ol>
+
+    <footer>Starter examples by Alex Bruski.</footer>
+  </main>
+  <script>
+    document.querySelectorAll(".copy").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const example = button.closest("details");
+        const code = example.querySelector("pre code");
+        const status = example.querySelector(".copy-status");
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          status.textContent = "Code copied.";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = "Code selected. Press Ctrl+C (⌘C on Mac).";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
