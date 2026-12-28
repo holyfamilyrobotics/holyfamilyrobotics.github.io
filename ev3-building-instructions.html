@@ -39,8 +39,23 @@
       border-radius: 5px;
       background: #f3f8fb;
       font-weight: 600;
+      text-decoration: none;
     }
+    .model-name { text-decoration: underline; }
     .models a:hover { background: #e4f2fa; }
+    .difficulty, .build-goal {
+      display: block;
+      color: #354f5d;
+      font-size: .875rem;
+    }
+    .stars {
+      color: #8a4700;
+      letter-spacing: .06em;
+    }
+    .build-goal {
+      margin-top: .2rem;
+      font-weight: 400;
+    }
     @media (max-width: 38rem) {
       main { margin: 0; border-radius: 0; }
     }
@@ -51,36 +66,49 @@
     <a href="challenge-cards.html">← Challenge card index</a>
     <h1>EV3 Building Instructions</h1>
 
+    <p>Choose a build to open its PDF on LEGO’s site. The stars are the club’s suggested difficulty levels. Check your kit before you start.</p>
+
+    <section>
+      <h2>LEGO Education EV3 builds</h2>
+      <ul class="models" role="list">
+      <li><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltc8481dd2666822ff/5f8801e3f4f4cf0fa39d2fef/ev3-rem-driving-base.pdf?locale=en-us"><span class="model-name">Driving Base</span><span class="difficulty"><span class="stars" aria-hidden="true">★☆☆</span> Beginner</span><span class="build-goal">Build a rover that drives and turns.</span></a></li>
+      <li><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt8b300493e30608e9/5f8801dfb8b59a77a945d13c/ev3-rem-color-sensor-down-driving-base.pdf?locale=en-us"><span class="model-name">Color Sensor Down</span><span class="difficulty"><span class="stars" aria-hidden="true">★☆☆</span> Beginner</span><span class="build-goal">Add a sensor to the Driving Base and try following a tape line.</span></a></li>
+      <li><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3a78864e422af01e/5f88045618cd5f0f67ac491c/bevel-bot.pdf?locale=en-us"><span class="model-name">Bevel Bot</span><span class="difficulty"><span class="stars" aria-hidden="true">★☆☆</span> Beginner</span><span class="build-goal">See how gears transfer motion around a corner.</span></a></li>
+      <li><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt7bddc6ee7e97c774/5f88046f25f8972408a0301a/speed-bot.pdf?locale=en-us"><span class="model-name">Speed Bot</span><span class="difficulty"><span class="stars" aria-hidden="true">★☆☆</span> Beginner</span><span class="build-goal">Test how gearing changes the robot’s speed.</span></a></li>
+      <li><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt059a44808fe6e15d/5f88047cc3d3c30be7c15232/plot-bot.pdf?locale=en-us"><span class="model-name">Plot Bot</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span><span class="build-goal">Draw a triangle or square with a pen as the robot drives.</span></a></li>
+      <li><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltffbf5c2a271a8d41/5f88045ebf5ab07ee9007715/gear-bot.pdf?locale=en-us"><span class="model-name">Gear Bot</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span><span class="build-goal">Build a geared rover and try the club’s hill climb.</span></a></li>
+      <li><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt700c4533bbcf4dc9/5f880470e53bb90f6c283652/sorter-bot.pdf?locale=en-us"><span class="model-name">Sorter Bot</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span><span class="build-goal">Use color sensing to sort pieces. Start with two colors.</span></a></li>
+      <li><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt97375a69c18533e8/5f88048a82eaa522ca601cdf/pick-and-place.pdf?locale=en-us"><span class="model-name">Pick and Place</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span><span class="build-goal">Grab a block and move it to a marked spot.</span></a></li>
+      <li><a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltc07cd1e69ab4c867/5f8801f31e95ad78fa1e8bac/ev3-model-core-set-color-sorter.pdf?locale=en-us"><span class="model-name">Color Sorter</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span><span class="build-goal">Build the Core Set’s tile-sorting machine.</span></a></li>
+      </ul>
+      <p><a href="https://education.lego.com/en-us/product-resources/mindstorms-ev3/downloads/building-instructions/">View all LEGO Education instructions</a></p>
+    </section>
+
     <section>
       <h2>MINDSTORMS EV3 · Set 31313</h2>
-      <p>Choose a model to open its building instructions (PDF) on LEGO’s site.</p>
       <ul class="models" role="list">
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EL3CTRIC%20GUITAR.pdf">EL3CTRIC GUITAR</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/6124045.pdf">MINDSTORMS EV3 main booklet</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_BANNER%20PRINT3R.pdf">BANNER PRINT3R</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_BOBB3E.pdf">BOBB3E</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_DINOREX.pdf">DINOR3X</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EV3%20GAME.pdf">EV3 GAME</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EV3D4.pdf">EV3D4</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EV3MEG.pdf">EV3MEG</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EV3RSTORM.pdf">EV3RSTORM</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_GRIPP3R.pdf">GRIPP3R</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_KRAZ3.pdf">KRAZ3</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_MR%20B3AM.pdf">MR B3AM</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_R3PTAR.pdf">R3PTAR</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_RAC3%20TRUCK.pdf">RAC3 TRUCK</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_ROBODOZ3R.pdf">ROBODOZ3R</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_SPIK3R.pdf">SPIK3R</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_TRACK3R.pdf">TRACK3R</a></li>
-      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_WACK3M.pdf">WACK3M</a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EL3CTRIC%20GUITAR.pdf"><span class="model-name">EL3CTRIC GUITAR</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/6124045.pdf"><span class="model-name">MINDSTORMS EV3 main booklet</span><span class="difficulty"><span class="stars" aria-hidden="true">★☆☆</span> Beginner</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_BANNER%20PRINT3R.pdf"><span class="model-name">BANNER PRINT3R</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_BOBB3E.pdf"><span class="model-name">BOBB3E</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_DINOREX.pdf"><span class="model-name">DINOR3X</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EV3%20GAME.pdf"><span class="model-name">EV3 GAME</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EV3D4.pdf"><span class="model-name">EV3D4</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EV3MEG.pdf"><span class="model-name">EV3MEG</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_EV3RSTORM.pdf"><span class="model-name">EV3RSTORM</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_GRIPP3R.pdf"><span class="model-name">GRIPP3R</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_KRAZ3.pdf"><span class="model-name">KRAZ3</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_MR%20B3AM.pdf"><span class="model-name">MR B3AM</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_R3PTAR.pdf"><span class="model-name">R3PTAR</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_RAC3%20TRUCK.pdf"><span class="model-name">RAC3 TRUCK</span><span class="difficulty"><span class="stars" aria-hidden="true">★☆☆</span> Beginner</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_ROBODOZ3R.pdf"><span class="model-name">ROBODOZ3R</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_SPIK3R.pdf"><span class="model-name">SPIK3R</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_TRACK3R.pdf"><span class="model-name">TRACK3R</span><span class="difficulty"><span class="stars" aria-hidden="true">★★☆</span> Intermediate</span></a></li>
+      <li><a href="https://assets.prod.dbix.i.lego.com/pdf/31313/31313_X_WACK3M.pdf"><span class="model-name">WACK3M</span><span class="difficulty"><span class="stars" aria-hidden="true">★★★</span> Advanced</span></a></li>
       </ul>
       <p><a href="https://www.lego.com/en-us/service/building-instructions/31313">View the full set on LEGO.com</a></p>
     </section>
 
-    <section>
-      <h2>LEGO Education EV3</h2>
-      <p>For the Driving Base, Gyro Boy, Puppy, Robot Arm, and other classroom builds, use the <a href="https://education.lego.com/en-us/product-resources/mindstorms-ev3/downloads/building-instructions/">LEGO Education instructions</a>.</p>
-    </section>
   </main>
 </body>
 </html>
