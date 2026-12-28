@@ -634,7 +634,7 @@
       <li><a href="#mb-06">MB-06 Hot Potato</a></li>
       <li><a href="#mb-07">MB-07 Kick Strength Logger</a></li>
       <li><a href="#mb-08">MB-08 Hot or Cold</a></li>
-      <li><a href="#mb-09">MB-09 Club Vote!</a></li>
+      <li><a href="#mb-09">MB-09 Club Activity Picker</a></li>
       <li><a href="#mb-10">MB-10 Python Ideas Challenge (advanced)</a></li>
       <li><a href="#mb-11">MB-11 Make It Code It Wildcard</a></li>
     </ul>
@@ -2192,7 +2192,7 @@
       <div><dt>Platform</dt><dd>2× BBC micro:bit (V2 recommended for signal strength range)</dd></div>
       <div><dt>Grab</dt><dd>Two boards, two battery packs; USB for flashing <strong>beacon</strong> and <strong>seeker</strong> programs.</dd></div>
       <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — <strong>Hot or Cold</strong> multi-beacon activity: one flashed as hidden <strong>beacon</strong>, one as <strong>seeker</strong> (same radio group).</dd></div>
-      <div><dt>Reference</dt><dd>microbit.org/projects/ (search <strong>Hot or cold</strong> multi-beacon, or use coach’s saved project)</dd></div>
+      <div><dt>Reference</dt><dd><a href="https://makecode.microbit.org/projects/hot-or-cold-multi">MakeCode Hot or Cold tutorial</a> (beacon and seeker)</dd></div>
       <div><dt>Safety</dt><dd>Seek on foot only inside the club zone; no running into people or hiding beacons where someone could trip.</dd></div>
     </dl>
   </section>
@@ -2249,12 +2249,12 @@
   </section>
 </article>
 
-<!-- ========== micro:bit — Voting machine (4-player radio) ========== -->
+<!-- ========== micro:bit — Club Activity Picker ========== -->
 <article class="card mode-party hw-microbit" id="mb-09">
   <header class="card-header">
     <div>
       <div class="quest-code">QUEST · MB-09</div>
-      <h1>Club Vote!</h1>
+      <h1>Club Activity Picker</h1>
     </div>
     <div class="mode-badge">
       <span class="mode-icon" aria-hidden="true">👥</span>
@@ -2264,72 +2264,38 @@
 
   <div class="meta-row">
     <span class="pill hw-pill">micro:bit</span>
-    <span class="pill"><span class="stars">★★☆</span> Medium</span>
-    <span class="pill">⏱ ~30 min</span>
-    <span class="pill">👥 4 · 3 voters + dashboard</span>
+    <span class="pill"><span class="stars">★☆☆</span> Beginner</span>
+    <span class="pill">⏱ ~20 min</span>
+    <span class="pill">👥 2–4 · 1 shared board</span>
   </div>
 
   <section class="hardware">
-    <h2>Hardware</h2>
-    <dl>
-      <div><dt>Platform</dt><dd>4× BBC micro:bit</dd></div>
-      <div><dt>Grab</dt><dd>Four boards with battery packs or USB; one is the <strong>dashboard</strong>, three are <strong>voters</strong>.</dd></div>
-      <div><dt>Software</dt><dd><strong>micro:bit blocks editor</strong> — microbit.org/code — <strong>Voting machine</strong> voter code on three boards; <strong>radio dashboard</strong> example on the fourth (same radio group).</dd></div>
-      <div><dt>Reference</dt><dd>microbit.org/projects/ (search <strong>Voting machine</strong>, or use coach’s saved project)</dd></div>
-      <div><dt>Notes</dt><dd>Radio group <strong>4</strong>; A = NO (<code>0</code>), B = YES (<code>255</code>); serial numbers so each voter gets a LED pixel.</dd></div>
-    </dl>
+    <h2>What you need</h2>
+    <p>One micro:bit, a USB cable, and a Chromebook. A battery pack is optional. Open the <a href="https://microbit.org/projects/make-it-code-it/activity-picker/">micro:bit Activity picker</a> guide and choose <strong>Open in MakeCode</strong>.</p>
   </section>
 
   <section class="briefing">
     <h2>Mission briefing</h2>
-    <p>Democracy in LED form! Three club members cast secret-ish votes—<strong>A</strong> for NO, <strong>B</strong> for YES—while a fourth micro:bit <strong>dashboard</strong> lights up one pixel per voter. Run a silly club poll and watch the results appear in real time.</p>
+    <p>Can't decide what to do next? Give your micro:bit six club activities to choose from. Press <strong>A</strong> and watch it scroll a randomly picked activity.</p>
   </section>
 
   <section>
-    <h2>Objectives</h2>
+    <h2>Build and test</h2>
     <ul class="objectives">
-      <li>Flash the <strong>voter</strong> program on three micro:bits (<code>radio.setGroup(4)</code>, transmit serial number, A/B send 0 or 255 with X / ✓ icons).</li>
-      <li>Flash the <strong>radio dashboard</strong> on the fourth board; hold a vote on a coach-approved question until all three voters have pressed A or B.</li>
-      <li class="stretch">Run a second poll with a question your table writes; swap who holds the dashboard.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Field setup</h2>
-    <ul>
-      <li>Table of four; dashboard in the center so everyone sees the LED grid.</li>
-      <li>Pick a fun question (example: “Extra recess for robots?”)—no mean or personal votes.</li>
-      <li>Use radio group 4 only for this table (change group if another table votes nearby).</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Rules</h2>
-    <ul>
-      <li>One vote per person per poll—press A or B once, then hands up.</li>
-      <li>No peeking at others’ screens before everyone votes (optional blind vote).</li>
-      <li>Dashboard keeper reads pixels aloud after the vote; celebrate the result, no arguing.</li>
+      <li>Follow the guide to pick a random number from <strong>1 to 6</strong> each time someone presses <strong>A</strong>.</li>
+      <li>Replace the starter choices with six short club activities your group agrees on, such as <strong>Drive a square</strong> or <strong>Robot dance</strong>.</li>
+      <li>Try several picks in the simulator, then download to the board. Check that every displayed activity is on your list.</li>
     </ul>
   </section>
 
   <section class="party-box">
-    <h2>Party rules</h2>
-    <ul>
-      <li>Exactly <strong>four players</strong>: rotate dashboard duty next round so everyone codes both kinds of program over time.</li>
-      <li>If a pixel blinks then turns off, that voter should press A or B again (radio timeout—see project guide).</li>
-      <li>Need a fifth board? Coach holds dashboard while four friends vote—still OK for club night.</li>
-    </ul>
+    <h2>Play as a group</h2>
+    <p>Take turns pressing <strong>A</strong>. Read the activity aloud and try it together if the equipment is available. The same activity can come up twice.</p>
   </section>
 
   <section class="victory">
     <h2>Victory check</h2>
-    <p>Table tells a coach: “Club Vote complete.” Show one finished poll with three voter pixels lit on the dashboard. Coach initials: ______</p>
-  </section>
-
-  <section class="reward">
-    <span class="prize-icon" aria-hidden="true">🍬</span>
-    <h2>Reward</h2>
-    <p>Everyone who helped flash and complete a full vote → <strong>candy</strong> or a <strong>high five</strong> (your choice).</p>
+    <p>Show the coach your six choices and demo a pick on the micro:bit. Point to the block that picks a random number. Coach initials: ______</p>
   </section>
 </article>
 
