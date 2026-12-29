@@ -331,15 +331,6 @@
       margin-bottom: 4px;
     }
 
-    .hint-screen {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      max-width: 7.5in;
-      margin: 0 auto 28px;
-      line-height: 1.45;
-    }
-
     .card-index {
       max-width: 7.5in;
       margin: 0 auto 24px;
@@ -414,41 +405,6 @@
       background: #eef6fc;
     }
 
-    .card-index a.index-coach {
-      border-style: dashed;
-      color: var(--muted);
-      background: #fff8e1;
-    }
-
-  .card.coach-template {
-    border: 3px dashed #c9a227;
-    box-shadow: 0 2px 16px rgba(201, 162, 39, 0.15);
-  }
-
-  .card.coach-template .card-header {
-    background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
-  }
-
-  .card.coach-template .mode-badge {
-    background: #5d4037;
-    color: #fff;
-    border-color: #3e2723;
-  }
-
-  .coach-banner {
-    margin: 0 0 14px;
-    padding: 12px 14px;
-    font-size: 13px;
-    line-height: 1.45;
-    font-weight: 600;
-    color: #4e342e;
-    background: #fffde7;
-    border: 2px solid #f9a825;
-    border-radius: 8px;
-  }
-
-  .coach-banner strong { color: #e65100; }
-
     .card-index a.index-sample {
       opacity: 0.85;
     }
@@ -469,10 +425,8 @@
 
       body { background: #fff; padding: 0; }
 
-      .hint-screen,
       .card-index,
-      .back-top,
-      #template { display: none !important; }
+      .back-top { display: none !important; }
 
       .card {
         box-shadow: none;
@@ -654,7 +608,6 @@
     <h3>Other</h3>
     <ul>
       <li><a href="#tb-01" class="index-sample">TB-01 Print Shop (sample)</a></li>
-      <li><a href="#template" class="index-coach">Coach worksheet (author new quests)</a></li>
     </ul>
   </section>
   <section>
@@ -664,88 +617,6 @@
     </ul>
   </section>
 </nav>
-
-<p class="hint-screen">Coaches adding missions: use the worksheet at <a href="#template">#template</a> and <a href="FORMAT.md">FORMAT.md</a>. Students never need this page—it is hidden when you print.</p>
-
-<!-- ========== COACH WORKSHEET — duplicate in HTML to add a quest (not printed) ========== -->
-<article class="card mode-solo hw-ev3 coach-template" id="template">
-  <p class="coach-banner"><strong>Coach worksheet only</strong> — not a quest for kids. Draft your mission text here, or duplicate this card in <code>challenge-cards.html</code> when you’re ready to publish (see README.md + FORMAT.md). This page is <strong>hidden when printing</strong> so it won’t waste a laminated sheet.</p>
-  <header class="card-header">
-    <div>
-      <div class="quest-code">QUEST · XX-00</div>
-      <h1>New quest title (replace before publishing)</h1>
-    </div>
-    <div class="mode-badge">
-      <span class="mode-icon" aria-hidden="true">📋</span>
-      COACH<br>WORKSHEET
-    </div>
-  </header>
-
-  <div class="meta-row">
-    <span class="pill hw-pill">Platform (pick one)</span>
-    <span class="pill"><span class="stars">★★☆</span> Difficulty</span>
-    <span class="pill">⏱ ~__ min</span>
-    <span class="pill">👤 solo or team size</span>
-  </div>
-
-  <section class="hardware">
-    <h2>Hardware</h2>
-    <dl>
-      <div><dt>Platform</dt><dd>EV3 · micro:bit · Sphero RVR · Toybox 3 · or Chromebook exercise — match your club kit.</dd></div>
-      <div><dt>Grab</dt><dd>What to take from the shelf (tub name, cables, charged battery, etc.).</dd></div>
-      <div><dt>Software</dt><dd>EV3 → <strong>BrickCode</strong> (brickcode.org) · micro:bit blocks → microbit.org/code · micro:bit Python → python.microbit.org/v/3 · RVR → Sphero Edu web · Chromebook → club editor link.</dd></div>
-      <div><dt>Safety</dt><dd>Non-negotiables for this platform.</dd></div>
-    </dl>
-  </section>
-
-  <section class="briefing">
-    <h2>Mission briefing</h2>
-    <p>What happened? What must your robot do? Keep it short and exciting.</p>
-  </section>
-
-  <section>
-    <h2>Objectives</h2>
-    <ul class="objectives">
-      <li>Must-do objective one (observable).</li>
-      <li>Must-do objective two.</li>
-      <li class="stretch">Stretch: optional bonus flair.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Field setup</h2>
-    <ul>
-      <li>What coaches tape down / place on the table.</li>
-      <li>Which tub and sensors are allowed.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Rules</h2>
-    <ul>
-      <li>Fair-play rule (hands off the robot during a run, etc.).</li>
-      <li>Reset rule if the field gets bumped.</li>
-    </ul>
-  </section>
-
-  <section class="party-box">
-    <h2>Party rules</h2>
-    <ul>
-      <li>Team size, scoring, and tie-breakers (party / flex only).</li>
-    </ul>
-  </section>
-
-  <section class="victory">
-    <h2>Victory check</h2>
-    <p>Tell a coach: “I finished every must-do objective.” Show your working project / run / print. Coach initials: ______</p>
-  </section>
-
-  <section class="reward">
-    <span class="prize-icon" aria-hidden="true">🏆</span>
-    <h2>Reward</h2>
-    <p>Complete the Victory check to claim a <strong>Mission Prize</strong> from the coach (while supplies last).</p>
-  </section>
-</article>
 
 <!-- ========== EV3 — Driver's license (3 driving tests) ========== -->
 <article class="card mode-solo hw-ev3" id="ev3-01">
